@@ -63,9 +63,12 @@ A link such as `?team=DOCK7#board` opens the join page with the team code filled
 - The puzzles come from the date and `GEN_VERSION`. Changing how puzzles are made would change past days too, so follow the note at the top of the puzzle engine first.
 - All products and numbers are made up. The clue sizes, tolerances and log entries are game design, not real company figures.
 
-## What changed in version 2.6
+## What changed in version 2.7
 
-- Removed all share buttons. Scores are shared only through the leaderboard in the game.
+- Removed the share buttons: Share my score, Share on LinkedIn, Copy a challenge link and Make a LinkedIn image. Scores go only to the leaderboard in the game.
+- The leaderboard is now the main button on the result page.
+- **Make a LinkedIn image** is only on the `?review=1` page, for the author's own posts.
+- Old challenge links, such as `?case=3`, still open.
 
 ## What changed in version 2.5
 

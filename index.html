@@ -177,6 +177,7 @@ th,td{padding:4px}.res{padding:9px 12px;margin:8px 0}.res p{margin:3px 0 0;font-
 .list button{min-height:46px;padding:5px 0}.set{min-height:56px}summary{min-height:44px;padding:4px 0}.dots{gap:4px;margin:6px 0}footer{margin:8px auto;font-size:12.5px;padding:3px 12px}.story{font-size:15px;line-height:1.35}
 .v-result main .btn.alt{min-height:42px;padding:6px 8px;font-size:15px;line-height:1.15}.v-result main h2{margin-top:9px}.v-result .bye{display:none}.v-result .cols>div>.btn{margin:6px 0 4px}.v-options .btn{min-height:42px}
 }
+.cardimg{width:100%;border-radius:8px;margin-top:10px;box-shadow:0 4px 12px rgba(20,8,0,.4)}
 </style>
 </head>
 <body>
@@ -1130,6 +1131,7 @@ const Shop = (() => {
 /* ===== THE APP ===== */
 {
   const E = Engine, { fmt, signed } = E;
+  const SITE_URL = 'https://markfourman.github.io/bin-there-count-that/';   // change if your repo has another name
   const LINKS = [['Design Modularity Slider', 'https://markfourman.github.io/design-modularity-slider/'], ['Cargo Voyage', 'https://markfourman.github.io/cargo-voyage/'], ['Canada Free Trade Map', 'https://markfourman.github.io/canada-fta-map/']];
   const $ = s => document.querySelector(s), app = $('#app'), KEY = 'binthere.v1';
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1381,6 +1383,7 @@ const Shop = (() => {
     bd.busy = false; if (view === 'board') draw(); else if (view === 'result' && $('#rank')) $('#rank').innerHTML = rankLine();
   }
   const rankLine = () => bd.err ? bd.err : bd.r ? `You’re <b>number ${fmt(bd.r.place)} of ${fmt(bd.r.all)}</b> today as ${esc(S.lb.name)}.` : 'Adding your score…';
+  const teamURL = t => (/github\.io$/.test(location.hostname) ? location.origin + location.pathname : SITE_URL) + '?team=' + t;
   const teamBox = v => `<label for="team"><b>Team code</b> (optional)</label><input id="team" class="field" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Example: DOCK7" value="${esc(v)}"><p class="small">Use 3 to 10 letters or numbers. Everyone who types the same code shares a team board. It isn’t a password, so don’t use anything private.</p>`;
   function vBoard() {
     if (!LB.on) return `<main>${head('Leaderboard', 'today')}<p>The leaderboard isn’t switched on here.</p></main>${FOOT}`;
@@ -1389,9 +1392,9 @@ const Shop = (() => {
       return `<main>${head(me ? 'Your name and team' : 'Join the leaderboard', me ? 'board' : 'today').replace('data-a="go" data-v="board"', 'data-a="lbBack"')}${C1}<p>See how you rank against everyone who played today.</p><p style="margin-bottom:0"><b>Your nickname</b></p><div class="disp"><b id="nick">${draft.name}</b></div><button class="btn alt" data-a="lbName">Pick another name</button>${C2}${teamBox(draft.team)}<button class="btn" data-a="lbJoin">${me ? 'Save' : 'Join'}</button><p class="small">Others can see your nickname, team code and daily scores. A hidden ID links them to this browser. No email, no password, and you can delete your scores any time.</p>${C3}</main>${FOOT}`; }
     const team = bd.tab === 'team', rows = bd.rows || [];
     return `<main>${head('Today’s leaderboard')}<div class="seg" role="group" style="max-width:420px"><button data-a="lbTab" data-v="all" aria-pressed="${!team}">Everyone</button><button data-a="lbTab" data-v="team" aria-pressed="${team}">${me.team ? 'Team ' + esc(me.team) : 'My team'}</button></div>${C1}
-      ${team && !me.team ? '<p>You haven’t joined a team yet. Add a team code, then tell your coworkers to use the same one.</p>' : bd.err ? `<p>${bd.err}</p><button class="btn alt" data-a="lbTab" data-v="${bd.tab}">Try again</button>` : !rows.length ? `<p>${bd.busy ? 'Loading…' : 'No scores yet today. Be the first!'}</p>` : `<table class="ranks"><thead><tr><th>Player</th><th aria-label="Forecast">📈</th><th aria-label="Count">📦</th><th aria-label="Solve">🧮</th><th>Total</th></tr></thead><tbody>${rows.map((r, i) => `<tr${r.me ? ' class="me"' : ''}><td>${rows.findIndex(x => x.total === r.total) + 1}. ${esc(r.name)}${r.me ? ' (you)' : ''}</td><td>${r.f}</td><td>${r.c}</td><td>${r.s}</td><td><b>${r.total}</b></td></tr>`).join('')}</tbody></table>`}${C2}
+      ${team && !me.team ? '<p>You haven’t joined a team yet. Add a team code, then send it to your coworkers.</p>' : bd.err ? `<p>${bd.err}</p><button class="btn alt" data-a="lbTab" data-v="${bd.tab}">Try again</button>` : !rows.length ? `<p>${bd.busy ? 'Loading…' : 'No scores yet today. Be the first!'}</p>` : `<table class="ranks"><thead><tr><th>Player</th><th aria-label="Forecast">📈</th><th aria-label="Count">📦</th><th aria-label="Solve">🧮</th><th>Total</th></tr></thead><tbody>${rows.map((r, i) => `<tr${r.me ? ' class="me"' : ''}><td>${rows.findIndex(x => x.total === r.total) + 1}. ${esc(r.name)}${r.me ? ' (you)' : ''}</td><td>${r.f}</td><td>${r.c}</td><td>${r.s}</td><td><b>${r.total}</b></td></tr>`).join('')}</tbody></table>`}${C2}
       ${dayDone(d) ? `<p id="rank">${bd.err ? '' : rankLine()}</p>` : `<p>Finish today’s three puzzles and your score goes up by itself.</p><button class="btn" data-a="go" data-v="${nextPuzzle(d || {})}">Play today’s puzzles</button>`}
-      <button class="btn alt" data-a="lbEdit">${me.team ? 'Change name or team' : 'Add a team'}</button><button class="btn alt" data-a="lbLeave">${bd.sure ? 'Tap again to delete my scores' : 'Leave and delete my scores'}</button><p class="small">A new board starts each day. Equal scores share a place.</p>${C3}</main>${FOOT}`;
+      ${me.team ? '<button class="btn" data-a="lbInvite">Copy a team invite</button>' : ''}<button class="btn alt" data-a="lbEdit">${me.team ? 'Change name or team' : 'Add a team'}</button><button class="btn alt" data-a="lbLeave">${bd.sure ? 'Tap again to delete my scores' : 'Leave and delete my scores'}</button><p class="small">A new board starts each day. Equal scores share a place.</p>${C3}</main>${FOOT}`;
   }
   const boardCard = () => !LB.on ? '' : S.lb ? `<h2>Leaderboard</h2><p id="rank">${rankLine()}</p><button class="btn" data-a="go" data-v="board">See the leaderboard</button>` : '<h2>Leaderboard</h2><p>See where your score ranks today, or start a team board with your coworkers.</p><button class="btn" data-a="go" data-v="board">Add my score to the leaderboard</button>';
   const LBA = {
@@ -1399,6 +1402,7 @@ const Shop = (() => {
     lbJoin() { const t = cleanTeam($('#team').value); if (t && t.length < 3) return toast('A team code needs at least 3 characters'); const was = S.lb; S.lb = { name: draft.name, team: t, posted: was ? was.posted : [] }; save(); draft = null; bd = { tab: t ? 'team' : 'all' }; if (was && was.posted.includes(today)) LB.rename(today, S.lb).catch(() => 0).then(loadBoard); else loadBoard(); draw(true); },
     lbTab(b) { bd.tab = b.dataset.v; bd.rows = null; if (bd.tab !== 'team' || S.lb.team) loadBoard(); draw(); },
     lbEdit() { bd.edit = true; draft = null; draw(true); }, lbBack() { bd.edit = false; draft = null; draw(true); },
+    lbInvite() { copy(`Think you can beat our team at finding missing stock? Three quick puzzles a day.\nTeam code: ${S.lb.team}\n${teamURL(S.lb.team)}`, 'Invite copied. Paste it to your team.'); },
     async lbLeave() { if (!bd.sure) { bd.sure = true; setTimeout(() => { bd.sure = false; if (view === 'board') draw(); }, 5000); return draw(); } bd.sure = false; try { if (S.lb.posted.length) for (let i = 0; i < S.lb.posted.length; i += 200) await LB.erase(S.lb.posted.slice(i, i + 200)); delete S.lb; save(); bd = { tab: 'all' }; toast('Your scores are deleted'); draw(true); } catch (e) { toast(oops(e)); } },
   };
 
@@ -1421,7 +1425,7 @@ const Shop = (() => {
     return `<main>${head('Settings', 'today')}${C1}<div class="set"><span>Colours</span>${seg('theme', [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']])}</div><div class="set"><span>Sound</span>${seg('sound', oo)}</div><div class="set"><span>Less motion</span>${seg('still', oo)}</div>
       ${C2}<h2>Your stats</h2><p>They stay on this device, in this browser. Clearing your browser data erases them.</p><button class="btn alt" data-a="export">Copy my stats</button>${framed ? '' : '<button class="btn alt" data-a="exportFile">Download my stats</button>'}<button class="btn alt" data-a="reset">${armed ? 'Tap again to erase everything' : 'Reset my stats'}</button>
       <h2>More from Mark</h2><ul>${LINKS.map(l => `<li><a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a></li>`).join('')}</ul>
-      <p class="small">No ads, accounts or tracking.${LB.on ? ' The leaderboard is optional: it stores a nickname, a team code and your daily scores.' : ''}</p><button class="small" data-a="ver" style="border:0;background:none;padding:12px 0">Version 2.6, puzzle set ${E.GEN_VERSION}</button>${C3}</main>${FOOT}`;
+      <p class="small">No ads, accounts or tracking.${LB.on ? ' The leaderboard is optional: it stores a nickname, a team code and your daily scores.' : ''}</p><button class="small" data-a="ver" style="border:0;background:none;padding:12px 0">Version 2.7, puzzle set ${E.GEN_VERSION}</button>${C3}</main>${FOOT}`;
   }
 
   /* ---- CPIM MODE ---- */
@@ -1461,9 +1465,31 @@ const Shop = (() => {
   function vReview() {
     const o = okSet();
     return `<main>${head('Review questions', 'today')}<p>Check each question against its source, then approve it. A case opens to players only when all three are approved.</p><p>Your ticks open cases <b>on this phone only</b>. To publish them, copy the line below over the <code>const APPROVED</code> line in index.html.</p><p><b id="napp">${o.size} of ${CPIM.CASES.length * 3} approved</b></p><textarea id="appr" readonly aria-label="Approvals to paste">${approvalLine()}</textarea><button class="btn" data-a="copyAppr">Copy approvals</button>
-      ${CPIM.CASES.map(c => `<h2>Case ${c.n}: ${c.title}</h2><p class="small">${c.area} · ${CPIM.isPublic(c, o) ? 'Approved' : 'Draft'}</p><p>${c.story}</p>${tableHTML(c.table)}<button class="btn alt" data-a="draft" data-n="${c.n}">Play this case</button>${c.qs.map(x => `<details><summary><span>${x.ask}</span><span class="tag" style="flex:none" id="t-${x.id}">${o.has(x.id) ? 'Approved' : 'Draft'}</span></summary>${x.choices.map((q, i) => `<p><b>${LETTER[i]}. ${q.text}</b><br>${i === x.right ? '✓ Right. ' + x.why : q.why}</p>`).join('')}${srcHTML(x)}<button class="btn alt" data-a="appr" data-id="${x.id}" aria-pressed="${o.has(x.id)}" style="margin-bottom:12px"${APPROVED.includes(x.id) ? ' disabled' : ''}>${o.has(x.id) ? 'Approved. Tap to undo' : 'Approve'}</button></details>`).join('')}`).join('')}</main>${NOTE}`;
+      ${CPIM.CASES.map(c => `<h2>Case ${c.n}: ${c.title}</h2><p class="small">${c.area} · ${CPIM.isPublic(c, o) ? 'Approved' : 'Draft'}</p><p>${c.story}</p>${tableHTML(c.table)}<button class="btn alt" data-a="draft" data-n="${c.n}">Play this case</button><button class="btn alt" data-a="cardR" data-n="${c.n}">Make a LinkedIn image</button><div id="card${c.n}"></div>${c.qs.map(x => `<details><summary><span>${x.ask}</span><span class="tag" style="flex:none" id="t-${x.id}">${o.has(x.id) ? 'Approved' : 'Draft'}</span></summary>${x.choices.map((q, i) => `<p><b>${LETTER[i]}. ${q.text}</b><br>${i === x.right ? '✓ Right. ' + x.why : q.why}</p>`).join('')}${srcHTML(x)}<button class="btn alt" data-a="appr" data-id="${x.id}" aria-pressed="${o.has(x.id)}" style="margin-bottom:12px"${APPROVED.includes(x.id) ? ' disabled' : ''}>${o.has(x.id) ? 'Approved. Tap to undo' : 'Approve'}</button></details>`).join('')}`).join('')}</main>${NOTE}`;
   }
   const approvalLine = () => 'const APPROVED = ' + JSON.stringify([...okSet()].sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))) + ';';
+  /* The image shows the story, question and choices. The answer is never passed to the drawing code. */
+  async function drawCard(c, qi) {
+    const x = c.qs[qi], safe = { story: c.story, table: c.table, ask: x.ask, choices: x.choices.map(o => o.text), n: c.n };
+    try { await document.fonts.load('700 60px "Barlow Condensed"'); } catch (e) { }
+    try { await Promise.all(['walnut', 'leather'].map(k => Shop.img[k] || Shop.loadImg(k, TEX[k]))); } catch (e) { }
+    const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'), sans = 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif', cond = '"Barlow Condensed","Arial Narrow",sans-serif';
+    const wrap = (t, w) => { const out = []; let l = ''; for (const s of t.split(' ')) { const n = l ? l + ' ' + s : s; if (g.measureText(n).width > w && l) { out.push(l); l = s; } else l = n; } out.push(l); return out; };
+    for (let fs = 40; fs >= 28; fs -= 2) {   // shrink the text a little if a long case needs it
+      const wood = (y0, h) => { g.fillStyle = '#4a2814'; g.fillRect(0, y0, W, h); if (Shop.img.walnut) { g.save(); g.beginPath(); g.rect(0, y0, W, h); g.clip(); g.drawImage(Shop.img.walnut, 0, y0, W, 640); g.restore(); } }, brass = (y0, h) => { const b = g.createLinearGradient(0, y0, 0, y0 + h); [['#fff0c2', 0], ['#e9bf6b', .45], ['#c58f39', .55], ['#f3d28a', 1]].forEach(([c, o]) => b.addColorStop(o, c)); return b; };
+      g.fillStyle = '#f7ecd8'; g.fillRect(0, 0, W, H); wood(0, 196); g.fillStyle = brass(190, 10); g.fillRect(0, 190, W, 10); g.textBaseline = 'alphabetic'; g.font = `700 104px ${cond}`; g.shadowColor = 'rgba(0,0,0,.7)'; g.shadowBlur = 8; g.shadowOffsetY = 4; g.fillStyle = brass(60, 80); g.fillText('What would you do?', 64, 134); g.shadowColor = 'transparent'; g.shadowBlur = g.shadowOffsetY = 0; g.fillStyle = '#27170d';
+      let y = 196 + fs * 1.75; const para = (t, font, lh, w = W - 128) => { g.font = font; for (const l of wrap(t, w)) { g.fillText(l, 64, y); y += lh; } };
+      para(safe.story, `400 ${fs}px ${sans}`, fs * 1.36);
+      if (safe.table) { y += 4; safe.table.forEach((r, ri) => { g.font = `${ri ? 400 : 700} ${fs - 5}px ${sans}`; r.forEach((v, k) => { g.textAlign = k ? 'right' : 'left'; g.fillText(v, k ? 64 + (k + 1) * (W - 128) / r.length : 64, y); }); g.textAlign = 'left'; g.fillRect(64, y + 12, W - 128, ri ? 1 : 3); y += fs * 1.32; }); }
+      y += 14; para(safe.ask, `700 ${fs + 2}px ${sans}`, fs * 1.36); y -= fs * .5;
+      safe.choices.forEach((t, k) => { g.font = `500 ${fs - 3}px ${sans}`; const L = wrap(t, W - 260), h = L.length * fs * 1.2 + 36; g.fillStyle = '#fffaf0'; g.fillRect(64, y, W - 128, h); g.strokeStyle = '#b98b3a'; g.lineWidth = 4; g.strokeRect(64, y, W - 128, h); g.fillStyle = '#6f3719'; g.fillRect(64, y, 74, h); if (Shop.img.leather) { g.save(); g.beginPath(); g.rect(64, y, 74, h); g.clip(); for (let q = 0; q < h; q += 128) g.drawImage(Shop.img.leather, 64, y + q, 128, 128); g.restore(); } g.fillStyle = '#fff'; g.font = `700 ${fs + 6}px ${cond}`; g.textAlign = 'center'; g.fillText(LETTER[k], 101, y + h / 2 + fs * .36); g.textAlign = 'left'; g.fillStyle = '#27170d'; g.font = `500 ${fs - 3}px ${sans}`; L.forEach((l, j) => g.fillText(l, 164, y + 18 + fs * .88 + j * fs * 1.2)); y += h + 14; });
+      if (y < H - 112) break;
+    }
+    { g.fillStyle = '#4a2814'; g.fillRect(0, H - 100, W, 100); if (Shop.img.walnut) g.drawImage(Shop.img.walnut, 0, 0, 512, 90, 0, H - 100, W, 100); g.fillStyle = '#e2b867'; g.fillRect(0, H - 104, W, 5); } g.fillStyle = '#fff4de'; g.font = `700 40px ${cond}`; g.fillText('Bin There, Count That · Case ' + safe.n, 64, H - 52); g.font = `400 22px ${sans}`; g.fillText('Independent study tool. Not affiliated with or endorsed by ASCM.', 64, H - 20);
+    return cv.toDataURL('image/png');
+  }
+  async function showCard(c, qi, box) { const url = await drawCard(c, qi); box.innerHTML = `<img class="cardimg" alt="Case ${c.n} as an image, without the answer" src="${url}"><p class="small">Press and hold the image to save it. The answer isn’t shown.${okSet().has(c.qs[qi].id) ? '' : ' <b>This question is still a draft, so check it before you post it.</b>'}</p><div class="seg" role="group" aria-label="Question on the image">${[0, 1, 2].map(j => `<button data-a="cardQ" data-n="${c.n}" data-q="${j}" aria-pressed="${j === qi}">Question ${j + 1}</button>`).join('')}</div>${framed ? '' : `<a class="btn alt" download="case-${c.n}-question-${qi + 1}.png" href="${url}">Download the image</a>`}`; box.scrollIntoView({ block: 'nearest' }); }
+
   const VIEWS = { today: vToday, forecast: () => { startDaily('forecast'); return PLAY[cur.kind](); }, count: () => { startDaily('count'); return PLAY[cur.kind](); }, solve: () => { startDaily('solve'); return PLAY[cur.kind](); }, round: () => PLAY[cur.kind](), result: vResult, practice: vPractice, formulas: vFormulas, stats: vStats, board: vBoard, options: vOptions, cpim: vCpim, case: vCase, exam: vExam, review: vReview };
   const bindSlide = () => { const s = $('#slide'); if (s) s.addEventListener('input', () => setG(+s.value)); };
   const show3D = () => { bindSlide(); if ($('#rack')) Shop.rack($('#rack'), cur.p, cur.marks || (cur.marks = {})); };
@@ -1493,6 +1519,7 @@ const Shop = (() => {
     ver() { if (++taps >= 5) { taps = 0; go('review'); } },
     cpick(b) { const g = +b.dataset.i; if (cp.kind === 'exam') { cp.a.push(g); cp.i++; if (cp.i >= cp.list.length) endExam(); draw(true); return; } if (cp.a[cp.i] !== undefined) return; cp.a[cp.i] = g; const x = cp.c.qs[cp.i]; if (!cp.draft) logCP(x, g === x.right); beep(g === x.right); draw(); },
     cnext() { cp.i++; draw(true); }, exam: startExam,
+    cardR: b => showCard(CPIM.CASES[b.dataset.n - 1], 0, $('#card' + b.dataset.n)), cardQ: b => showCard(CPIM.CASES[b.dataset.n - 1], +b.dataset.q, b.closest('[id^=card]')),
     draft(b) { openCase(+b.dataset.n, true); go('case-' + b.dataset.n); },
     appr(b) { const id = b.dataset.id, i = S.approvals.indexOf(id); i < 0 ? S.approvals.push(id) : S.approvals.splice(i, 1); save(); const on = i < 0; b.textContent = on ? 'Approved. Tap to undo' : 'Approve'; b.setAttribute('aria-pressed', on); $('#t-' + id).textContent = on ? 'Approved' : 'Draft'; $('#appr').value = approvalLine(); $('#napp').textContent = okSet().size + ' of ' + CPIM.CASES.length * 3 + ' approved'; },
     copyAppr: () => copy(approvalLine(), 'Approvals copied'),
