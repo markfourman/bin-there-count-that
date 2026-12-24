@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<title>Bin There, Count That</title>
+<meta name="claude:search" content="Bin There, Count That is a free daily warehouse puzzle game for phones. Each day has three short puzzles: beat a robot’s sales forecast, count a rack of cases and find the cause of a gap, and solve one inventory formula. It also has practice rounds, a formula sheet, stats and a CPIM story-question mode. Bright yellow, blue and orange warehouse look.">
+<meta name="description" content="A free daily warehouse workout: forecast, count a rack, and solve one materials management question.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffcf24">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffcf24'/%3E%3Cpath d='M6 9h20v17H6z' fill='%23dba561' stroke='%2316202e' stroke-width='2.5'/%3E%3Cpath d='M6 15h20M11 20l4 4 7-7' fill='none' stroke='%2316202e' stroke-width='2.5'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#16202e;--soft:#55606f;--line:#cfd5dc;--panel:#f2f4f5;--yel:#ffcf24;--yink:#16202e;--blue:#1b4fb3;--bluet:#1b4fb3;--org:#f2600c;--orgt:#b3440a;--good:#12703f;--goodbg:#dff3e6;--bad:#b3261e;--badbg:#fbe5e2;--box:#dba561;--boxd:#8a5a22;--boxl:#efc48a;--mark:#8fd3a8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#141920;--ink:#eef2f6;--soft:#aab4c0;--line:#3a4552;--panel:#1f2731;--yel:#f3bf0c;--blue:#2f68d8;--bluet:#8fb4ff;--orgt:#ff9a5c;--good:#6fd79b;--goodbg:#173a28;--bad:#ff9d94;--badbg:#46201d;--box:#c28c4a;--boxd:#5e3b12;--boxl:#d9ab6e;--mark:#4f9b6c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141920;--ink:#eef2f6;--soft:#aab4c0;--line:#3a4552;--panel:#1f2731;--yel:#f3bf0c;--blue:#2f68d8;--bluet:#8fb4ff;--orgt:#ff9a5c;--good:#6fd79b;--goodbg:#173a28;--bad:#ff9d94;--badbg:#46201d;--box:#c28c4a;--boxd:#5e3b12;--boxl:#d9ab6e;--mark:#4f9b6c}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+body.play{padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3,.big,.bay b,nav{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:34px}h2{font-size:25px;margin-top:26px}h3{font-size:20px}
+h1:focus,h2:focus,h3:focus{outline:0}
+p{margin:8px 0}a{color:var(--bluet)}ul{padding-left:20px;margin:8px 0}li{margin:4px 0}
+button,summary,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+main{max-width:600px;margin:0 auto;padding:14px 16px 24px}
+.btn{display:block;width:100%;min-height:50px;padding:10px 16px;border:0;border-radius:6px;background:var(--blue);color:#fff;font-weight:650;font-size:17px;margin:10px 0 0;text-align:center;text-decoration:none}
+.btn.alt{background:var(--bg);color:var(--ink);border:2px solid var(--line)}.btn.ink{background:#16202e}
+.btn:disabled{opacity:.45;cursor:default}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.small{font-size:14px;color:var(--soft)}.num{font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;max-width:120px;min-height:60px;border:0;background:none;font:600 15px "Barlow Condensed","Arial Narrow",sans-serif;color:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-top:4px solid transparent}
+nav button[aria-current]{color:var(--ink);border-color:var(--org)}nav svg{width:24px;height:24px}
+body.play nav{display:none}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}.top h1{flex:1}
+.icon{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;border-radius:6px;margin:-6px 0}.icon svg{width:26px;height:26px}
+.hero{background:var(--yel);color:var(--yink);padding:calc(10px + env(safe-area-inset-top)) 16px 0}
+.hero>div{max-width:568px;margin:0 auto;position:relative}
+.hero h1{font-size:clamp(46px,14.5vw,72px);font-weight:700;line-height:.88;padding:18px 0 22px;letter-spacing:-.01em}
+.hero .bot{position:absolute;right:-4px;bottom:0;width:clamp(96px,29vw,150px);pointer-events:none}
+.hero .meta{min-height:32px;display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.rackbay{display:grid;grid-template-columns:repeat(3,1fr);background:#123a86;border:solid #123a86;border-width:0 8px;gap:8px;max-width:568px;margin:0 auto}
+.bay{border:0;padding:0;background:#fff7dd;color:#16202e;display:flex;flex-direction:column;text-align:center}
+.bay svg{width:100%;height:auto;display:block}.bay b{background:var(--org);color:#1a0d02;padding:8px 2px;font-size:19px;display:block;width:100%}.bay i{font-style:normal;font-size:13.5px;padding:6px 2px 8px;background:#fff;width:100%;font-weight:600;flex:1}
+.bay:disabled{cursor:default}.bay:disabled svg{opacity:.45}
+.floor{background:#2b3340;height:12px}.floor div{max-width:568px;margin:0 auto;height:12px;background:repeating-linear-gradient(-45deg,#ffcf24 0 12px,#16202e 12px 24px)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--ink);margin-top:14px}
+.facts div{padding:6px 4px 10px}.facts .big{font-size:38px;display:block;color:var(--ink)}.facts span{font-size:14px;color:var(--soft)}
+.say{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;margin:10px 0}.say p{background:var(--panel);border-radius:10px;padding:10px 12px;margin:0;font-size:15px}
+.clue{background:var(--yel);color:var(--yink);padding:11px 14px;border-radius:6px;font-weight:600;font-size:17px;margin:8px 0}
+.chart{width:100%;height:auto;display:block}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--org)}
+.step{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.step button,.ops button{min-height:46px;border:2px solid var(--line);border-radius:6px;background:var(--bg);font-weight:650}
+.yours{display:flex;align-items:baseline;justify-content:space-between;margin:2px 0}.yours .big{font-size:44px}
+.shelf{background:var(--panel);border:solid #1b4fb3;border-width:0 9px;padding:8px 0 0;margin:10px 0}
+.row{display:flex;align-items:flex-end;padding:5px 6px 0;gap:4px;border-bottom:7px solid var(--org)}
+.case{flex:0 0 calc(20% - 3.2px);height:46px;padding:0;border:2px solid var(--boxd);border-radius:3px;background:linear-gradient(var(--boxl) 0 12px,var(--boxd) 12px 13px,var(--box) 13px);display:grid;place-items:end center}
+.case span{background:#fff;color:#16202e;font:700 17px/1 "Barlow Condensed","Arial Narrow",sans-serif;padding:3px 7px;margin-bottom:6px;border-radius:2px}
+.case[aria-pressed=true],.loose[aria-pressed=true]{background:var(--mark);border-color:var(--good)}.case[aria-pressed=true] span::before{content:"✓ "}
+.loose{display:flex;flex-wrap:wrap;gap:7px;padding:8px 10px;border:2px dashed var(--soft);border-radius:4px;background:none;min-height:46px;align-items:center}
+.loose i{width:19px;height:23px;border-radius:4px 4px 3px 3px;background:var(--org);border:2px solid #6d2a02;border-top-width:6px}
+.disp{border:2px solid var(--ink);border-radius:6px;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;margin:8px 0;font-size:16px}.disp b{font-size:28px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;text-align:right}.disp span{white-space:nowrap}.disp b.hint{font-size:17px;font-weight:500;color:var(--soft)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pad button{min-height:48px;border:0;border-radius:6px;background:var(--panel);font-size:22px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}th,td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{font-size:14px;color:var(--soft);font-weight:600;vertical-align:bottom}td:last-child>b{white-space:nowrap}tr.tot td{font-weight:700;border-bottom:2px solid var(--ink)}
+.opt{display:flex;gap:10px;align-items:center;width:100%;min-height:48px;text-align:left;border:2px solid var(--line);border-radius:6px;background:var(--bg);padding:9px 12px;margin:7px 0 0;font-size:16px;line-height:1.3}
+.opt span{flex:1}.opt em{font-style:normal;font-weight:700;font-size:14px}.opt[aria-pressed=true]{border-color:var(--bluet);background:var(--panel);box-shadow:inset 0 0 0 1px var(--bluet)}
+.opt.ok{border-color:var(--good);background:var(--goodbg)}.opt.no{border-color:var(--bad);background:var(--badbg)}.opt:disabled{cursor:default;opacity:1;color:var(--ink)}
+.res{border-radius:6px;padding:12px 14px;margin:12px 0;background:var(--panel)}.res.ok{background:var(--goodbg)}.res.no{background:var(--badbg)}.res h3{display:flex;justify-content:space-between;gap:8px}.res p{margin:6px 0 0}
+.sheet{display:grid;grid-template-columns:repeat(var(--n,3),1fr);border:solid var(--line);border-width:1px 0 0 1px;margin:10px 0}
+.cell{border:solid var(--line);border-width:0 1px 1px 0;background:var(--bg);display:flex;flex-direction:column;padding:0;text-align:center}.cell u{text-decoration:none;background:var(--panel);font-weight:700;font-size:14px;padding:3px}.cell small{font-size:13px;line-height:1.2;padding:5px 4px 0;color:var(--soft);flex:1}.cell b{font-size:19px;padding:4px 1px 8px}.sheet.s3 .cell b{font-size:clamp(17px,5vw,20px)}
+button.cell{border-radius:0}button.cell u{background:var(--blue);color:#fff}
+.sheet.s5 .q{grid-column:span 2}.cell.q{background:#fff3c4;color:#16202e}.cell.q small{color:#4a4a3a}.cell.q u{background:var(--yel);color:#16202e}
+.words{border-top:3px solid var(--ink);padding-top:8px;margin-top:12px;font-weight:600}
+.ops{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.ops button{font-size:21px}
+code{font:600 15px ui-monospace,Menlo,Consolas,monospace;background:var(--panel);padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}
+.list{list-style:none;padding:0;margin:8px 0}.list li{margin:0;border-bottom:1px solid var(--line)}.list button{width:100%;min-height:52px;background:none;border:0;text-align:left;display:flex;align-items:center;gap:10px;padding:8px 0}.list span{flex:1}.list svg{width:44px;height:34px;flex:none}
+.tag{font-size:13px;font-weight:700;padding:2px 8px;border-radius:4px;background:var(--yel);color:#16202e;white-space:nowrap}
+.bar{height:12px;background:var(--panel);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:8px 0}.dots i{font:700 14px/1 "Barlow Condensed",sans-serif;height:30px;display:grid;place-items:center;border:2px solid var(--line);border-radius:4px}.dots i.on{background:var(--good);border-color:var(--good);color:var(--bg)}
+.seg{display:flex;border:2px solid var(--line);border-radius:6px;overflow:hidden}.seg button{flex:1;min-height:44px;border:0;background:none}.seg button[aria-pressed=true]{background:var(--blue);color:#fff;font-weight:650}
+.set{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;border-bottom:1px solid var(--line)}.set .seg{min-width:150px}
+details{border-bottom:1px solid var(--line)}summary{min-height:48px;padding:8px 0;display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600}summary svg{width:44px;height:34px;flex:none}summary span{flex:1}
+textarea{width:100%;min-height:96px;font:14px ui-monospace,Menlo,monospace;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px}
+.warn{background:var(--badbg);padding:10px 16px;font-size:15px;text-align:center}
+footer{max-width:600px;margin:0 auto;padding:8px 16px 20px;font-size:14px;color:var(--soft)}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;z-index:9;font-size:15px;max-width:90vw}
+.story{font-size:16px;line-height:1.4;margin:6px 0}.ask{font-weight:700;font-size:17px;margin:10px 0 4px}
+.cpim table{margin:4px 0;font-size:14px}.cpim td,.cpim th{padding:4px}
+.cardimg{width:100%;border:1px solid var(--line);border-radius:6px;margin-top:10px}
+.pop{animation:pop .3s}@keyframes pop{from{transform:translateY(8px);opacity:0}}
+.bob{animation:bob 3s ease-in-out infinite;transform-origin:50% 100%}@keyframes bob{50%{transform:translateY(-3px)}}
+.still *,.still{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav aria-label="Main"></nav>
+<noscript>This game needs JavaScript turned on.</noscript>
+<style>/* Barlow Condensed Bold, The Barlow Project Authors, SIL Open Font License 1.1 */
+@font-face{font-family:"Barlow Condensed";font-weight:600 800;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}</style>
+<script>
+/* ===== PUZZLE ENGINE =====
+   Same date + same GEN_VERSION = same three puzzles on every phone.
+   If you change how puzzles are made, past days change too. To avoid that, keep this code for old dates
+   and use a changed copy, with GEN_VERSION 2, from a start date you choose. Finished days keep their saved scores. */
+const Engine = (() => {
+  const GEN_VERSION = 1;
+  const EPOCH = '2026-12-23';            // day #1
+
+  /* ---- random numbers from text ---- */
+  function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } h ^= h >>> 16; h = Math.imul(h, 2246822507); h ^= h >>> 13; return h >>> 0; }
+  function rng(seed) {
+    let a = hash(seed);
+    const r = () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    r.int = (lo, hi) => lo + Math.floor(r() * (hi - lo + 1));
+    r.pick = arr => arr[Math.floor(r() * arr.length)];
+    r.shuffle = arr => { const b = arr.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+    // A bell-curve number made by adding 12 plain ones: identical on every phone, unlike log and cos.
+    r.normal = () => { let s = -6; for (let i = 0; i < 12; i++) s += r(); return s; };
+    return r;
+  }
+  const dateKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const dayUTC = k => { const [y, m, d] = k.split('-').map(Number); return Date.UTC(y, m - 1, d) / 864e5; };
+  const dayNumber = k => dayUTC(k) - dayUTC(EPOCH) + 1;
+  const addDays = (k, n) => { const d = new Date((dayUTC(k) + n) * 864e5); return d.toISOString().slice(0, 10); };
+  const weekday = k => new Date(dayUTC(k) * 864e5).getUTCDay();
+  const mod = (a, n) => ((a % n) + n) % n;
+  const fmt = n => { const neg = n < 0, v = Math.abs(Math.round(n * 1000) / 1000); let [i, f] = String(v).split('.'); i = i.replace(/\B(?=(\d{3})+(?!\d))/g, ','); return (neg ? '−' : '') + i + (f ? '.' + f : ''); };
+  const signed = n => (n > 0 ? '+' : '') + fmt(n);
+  const money = n => (n < 0 ? '−$' : '$') + fmt(Math.abs(n));
+
+  /* ---- 1. FORECAST ---- 20 products, each with one "up", one "down" and one "noise" clue = 60 clues */
+  const PRODUCTS = [
+    ['Ice cream', 'tubs', 'a heat wave starts Monday', 'a cold, rainy week is coming', 'the lid is a slightly darker blue'],
+    ['Yogurt', 'cases', 'a big grocery chain adds it to its flyer', 'a store chain is closing 5 locations this week', 'the label has a new font'],
+    ['Bottled water', 'cases', 'a city marathon is on this weekend', 'the summer festival was cancelled', 'the driver has a new uniform'],
+    ['Snow shovels', 'units', 'a major snowstorm is in the forecast', 'a warm spell will melt the snow', 'the handle sticker moved to the left side'],
+    ['Soup', 'cases', 'a two-for-one sale starts next week', 'last week’s sale is over and pantries are full', 'the website has a new recipe photo'],
+    ['Batteries', 'packs', 'a storm warning has people stocking up', 'a rival brand is half price next week', 'the pack’s barcode is a bit larger'],
+    ['Printer paper', 'boxes', 'schools place their term orders next week', 'offices close for the long weekend', 'the sales rep changed her email signature'],
+    ['Coffee beans', 'bags', 'a café chain signed on as a new customer', 'your largest café customer closes for renovations', 'the roaster repainted its front door'],
+    ['Work gloves', 'pairs', 'a construction firm is starting three new sites', 'a large building project is on hold', 'the catalogue photo was retaken'],
+    ['Sunscreen', 'tubes', 'a sunny holiday weekend is ahead', 'heavy smoke is keeping people indoors', 'the cap now clicks when it closes'],
+    ['Pasta sauce', 'jars', 'a TV cooking show featured it last night', 'stores moved it to the bottom shelf', 'the head office has a new phone number'],
+    ['Pet food', 'bags', 'a rival brand has been recalled', 'a rival brand launched at a 30% lower price', 'the dog on the bag has a name now'],
+    ['Light bulbs', 'packs', 'a power company is offering a rebate next week', 'the rebate offer ended on Sunday', 'the supplier’s newsletter came out early'],
+    ['Bike helmets', 'units', 'schools start bike safety week', 'the local trail network is closed for repairs', 'the box has one fewer staple'],
+    ['Garden soil', 'bags', 'the first warm weekend of spring is here', 'a late frost warning is out', 'the bag’s slogan was shortened'],
+    ['Cold tablets', 'packs', 'flu cases are climbing fast in the region', 'flu season has ended early', 'the leaflet is printed on whiter paper'],
+    ['Baby wipes', 'packs', 'a coupon went out to 50,000 homes', 'last month’s coupon has expired', 'the factory tour got a new guide'],
+    ['Paper towels', 'packs', 'a warehouse club wants it on display', 'the warehouse club dropped its display', 'the roll’s tube is a lighter brown'],
+    ['Energy bars', 'boxes', 'a gym chain will sell them in 40 locations', 'the gym chain stopped selling them', 'the founder gave a podcast interview about sleep'],
+    ['Storage bins', 'units', 'moving season starts next week', 'students have finished moving in', 'the CEO’s photo changed on the website'],
+  ];
+  const METHODS = {
+    last: { name: 'Last week', rule: 'Same as last week' },
+    avg3: { name: '3-week average', rule: 'Average of the last 3 weeks' },
+    smooth: { name: 'Smoothing', rule: '30% of last week’s sales + 70% of last week’s forecast' },
+    cycle: { name: 'Same week last cycle', rule: 'Sales from 4 weeks ago. This product repeats every 4 weeks' },
+  };
+  const CYCLES = [[0.85, 1, 1.2, 0.95], [1.15, 0.9, 0.95, 1]];
+  function botForecast(method, s) {
+    const n = s.length;
+    if (method === 'last') return s[n - 1];
+    if (method === 'avg3') return Math.round((s[n - 1] + s[n - 2] + s[n - 3]) / 3);
+    if (method === 'cycle') return s[n - 4];
+    let f = s[0]; for (let i = 0; i < n; i++) f = 0.3 * s[i] + 0.7 * f;   // starts from week 1 sales
+    return Math.round(f);
+  }
+  function makeForecast(seed) {
+    const r = rng(seed), p = r.pick(PRODUCTS), method = r.pick(Object.keys(METHODS));
+    const base = r.int(80, 400), trend = method === 'cycle' ? 0 : r.pick([0, 0, 0.01, -0.01]);
+    const cyc = method === 'cycle' ? r.pick(CYCLES) : [1, 1, 1, 1], phase = r.int(0, 3);
+    const plain = []; let level = base;
+    for (let w = 0; w < 13; w++) { const noise = Math.max(-0.12, Math.min(0.12, r.normal() * 0.06)); plain.push(level * cyc[(w + phase) % 4] * (1 + noise)); level *= 1 + trend; }
+    const real = r() < 2 / 3, up = r() < 0.5, size = r.int(15, 35) / 100;
+    const kind = !real ? 'noise' : up ? 'up' : 'down';
+    const effect = kind === 'noise' ? 0 : kind === 'up' ? size : -size;
+    const sales = plain.slice(0, 12).map(Math.round), before = Math.round(plain[12]), actual = Math.round(plain[12] * (1 + effect));
+    const bot = botForecast(method, sales);
+    return { type: 'forecast', product: p[0], unit: p[1], clue: p[kind === 'up' ? 2 : kind === 'down' ? 3 : 4], kind, effect, method, base, sales, bot, before, actual, min: Math.floor(bot * 0.45), max: Math.ceil(bot * 1.8) };
+  }
+  function scoreForecast(p, guess) {
+    const err = Math.abs(guess - p.actual), botErr = Math.abs(p.bot - p.actual), pct = err / p.actual * 100;
+    return { points: Math.max(0, Math.round(100 - 2 * pct)), pct, err, botErr, bias: guess - p.actual, vs: guess === p.bot || err === botErr ? 'tie' : err < botErr ? 'win' : 'loss' };
+  }
+
+  /* ---- 2. COUNT ---- */
+  const CAUSES = {
+    pick: { name: 'A pick wasn’t recorded', look: 'Count is low by exactly that pick' },
+    delivery: { name: 'A delivery wasn’t recorded', look: 'Count is high by exactly that delivery' },
+    twice: { name: 'Something was recorded twice', look: 'Gap equals one entry that appears twice' },
+    swap: { name: 'Digits were swapped', look: 'Gap divides evenly by 9' },
+    cases: { name: 'Cases were typed as units', look: '3 cases of 12 typed as 3 units: gap is 33' },
+    bin: { name: 'Stock is in the wrong bin', look: 'One bin is short, its neighbour is over by the same amount' },
+    none: { name: 'Nothing: within the allowed difference', look: 'Tiny gap, so accept it' },
+  };
+  const GOODS = ['Soup', 'Pasta sauce', 'Hand soap', 'Light bulbs', 'Work gloves', 'Batteries', 'Coffee beans', 'Paint rollers', 'Bike lights', 'Tea', 'Dish cloths', 'Padlocks'];
+  const rev = n => Number(String(n).split('').reverse().join(''));
+  /* Row: {kind:'pick'|'delivery', doc, paper: units really moved or null, cases: n or 0, sys: units in system or null} */
+  function fits(p) {   // independent check: which causes explain this gap?
+    const out = [], g = p.gap, L = p.log;
+    if (Math.abs(g) <= p.allowed) out.push('none');
+    if (L.some(e => e.kind === 'pick' && e.sys === null && e.paper === g)) out.push('pick');
+    if (L.some(e => e.kind === 'delivery' && e.sys === null && e.paper === g)) out.push('delivery');
+    if (L.some(e => e.paper === null && -e.sys === g && L.some(o => o !== e && o.doc === e.doc && o.sys === e.sys))) out.push('twice');
+    const off = L.filter(e => e.paper !== null && e.sys !== null && e.paper !== e.sys && e.paper - e.sys === g);
+    if (off.some(e => rev(Math.abs(e.paper)) === Math.abs(e.sys) && g % 9 === 0)) out.push('swap');
+    if (off.some(e => e.cases && Math.abs(e.sys) === e.cases)) out.push('cases');
+    if (p.next.count - p.next.record === -g && g !== 0 && L.every(e => e.paper === e.sys)) out.push('bin');
+    return out;
+  }
+  function makeCount(seed, want) {
+    for (let t = 0; t < 3000; t++) {
+      const r = rng(seed + '#' + t), cause = want || rng(seed + '#cause').pick(Object.keys(CAUSES));
+      const size = r.pick([6, 8, 10, 12, 24]), full = r.int(4, 20), loose = r.int(1, Math.min(size - 1, 11)), count = full * size + loose;
+      const tolPct = r.pick([2, 3, 5]), nRows = r.int(4, 6);
+      const log = [], docs = new Set();
+      const doc = k => { let d; do d = (k === 'pick' ? 'P' : 'D') + r.int(100, 999); while (docs.has(d)); docs.add(d); return d; };
+      const row = k => { if (k === 'delivery') { const n = r.int(2, 6); return { kind: k, doc: doc(k), cases: n, paper: n * size, sys: n * size }; } const q = r.int(5, 48); return { kind: k, doc: doc(k), cases: 0, paper: -q, sys: -q }; };
+      for (let i = 0; i < nRows - (cause === 'twice' ? 1 : 0); i++) log.push(row(i === 0 ? 'delivery' : i === 1 ? 'pick' : r.pick(['pick', 'pick', 'delivery'])));
+      const L = r.shuffle(log), next = { name: 'next bin', record: r.int(20, 120) }; let shift = 0; next.count = next.record;
+      if (cause === 'pick' || cause === 'delivery') r.pick(L.filter(e => e.kind === cause)).sys = null;
+      if (cause === 'twice') { const i = r.int(0, L.length - 1), e = L[i]; L.splice(i + 1, 0, { kind: e.kind, doc: e.doc, cases: e.cases, paper: null, sys: e.sys }); }
+      if (cause === 'swap') { const e = r.pick(L), q = Math.abs(e.paper), s = rev(q); if (q < 12 || q % 10 === 0 || s === q) continue; e.sys = Math.sign(e.paper) * s; }
+      if (cause === 'cases') { const e = r.pick(L.filter(e => e.cases)); e.sys = e.cases; }
+      if (cause === 'bin') { shift = r.pick([-1, 1]) * r.int(1, 3) * size; next.count = next.record - shift; }
+      if (cause === 'none') shift = r.pick([-2, -1, 1, 2]);
+      const sum = f => L.reduce((a, e) => a + (e[f] || 0), 0);
+      const open = count - sum('paper') - shift, record = open + sum('sys'), gap = count - record, allowed = Math.round(record * tolPct) / 100;
+      if (open < 10 || record < 10 || next.count < 5) continue;
+      let a = open, b = open, bad = false; for (const e of L) { a += e.paper || 0; b += e.sys || 0; if (a < 0 || b < 0) bad = true; } if (bad) continue;
+      if (cause === 'none' ? Math.abs(gap) > allowed * 0.6 : Math.abs(gap) < Math.max(allowed * 1.6, allowed + 3)) continue;   // never debatable
+      const rows = []; let left = full; while (left > 0) { const k = Math.min(left, full > 12 ? r.int(4, 5) : r.int(3, 5)); rows.push(k); left -= k; }   // shelves
+      const p = { type: 'count', item: r.pick(GOODS), bin: r.pick('ABCD'.split('')) + '-' + r.int(10, 39), size, full, loose, rows, count, tolPct, log: L, next, open, record, gap, allowed, cause, accept: cause === 'none' };
+      const f = fits(p); if (f.length !== 1 || f[0] !== cause) continue;
+      return p;
+    }
+    throw new Error('No count puzzle for ' + seed);
+  }
+
+  /* ---- 3. SOLVE ---- formulas are small strings such as "A*(B+C)+D-E" */
+  function tokens(s) { return s.match(/MAX|SQRT|\d+(?:\.\d+)?|[A-F]|[-+*/(),]/g) || []; }
+  function evaluate(src, vals) {
+    const T = Array.isArray(src) ? src : tokens(src); let i = 0;
+    const need = c => { if (T[i++] !== c) throw 0; };
+    const atom = () => { const t = T[i++]; if (t === undefined) throw 0; if (t === '(') { const v = sum(); need(')'); return v; } if (t === 'SQRT') { need('('); const v = sum(); need(')'); return Math.sqrt(v); } if (t === 'MAX') { need('('); const a = sum(); need(','); const b = sum(); need(')'); return Math.max(a, b); } if (/^[A-F]$/.test(t)) { if (!(t in vals)) throw 0; return vals[t]; } if (/^\d/.test(t)) return Number(t); throw 0; };
+    const prod = () => { let v = atom(); while (T[i] === '*' || T[i] === '/') v = T[i++] === '*' ? v * atom() : v / atom(); return v; };
+    const sum = () => { let v = prod(); while (T[i] === '+' || T[i] === '-') v = T[i++] === '+' ? v + prod() : v - prod(); return v; };
+    try { const v = sum(); return i === T.length ? v : NaN; } catch (e) { return NaN; }
+  }
+  const clean = x => Math.round(x * 1e6) / 1e6;
+  function sameFormula(T, ref, vals) {   // nudge every box a little; a truly equal formula still matches
+    const tests = [[0, 0, 0, 0, 0, 0], [.004, -.007, .003, -.002, .006, .001], [-.003, .005, -.006, .008, -.001, .002]];
+    return tests.every(t => { const v = {}; Object.keys(vals).forEach((k, i) => v[k] = vals[k] * (1 + t[i])); const a = evaluate(T, v), b = evaluate(ref, v); return Number.isFinite(a) && Math.abs(a - b) < 1e-7 * Math.max(1, Math.abs(b)); });
+  }
+  const excel = f => '=' + tokens(f).map(t => /^[A-F]$/.test(t) ? t + '2' : t).join('');
+  const pretty = f => tokens(f).map(t => ({ '*': ' × ', '/': ' ÷ ', '+': ' + ', '-': ' − ', SQRT: '√', MAX: 'larger of ', ',': ', ' }[t] || t)).join('');
+  const show = (v, k) => k === '$' ? money(v) : k === '%' ? fmt(v * 100) + '%' : k === '±' ? signed(v) : fmt(v);
+  const withNumbers = (f, cells) => tokens(f).map(t => { const c = cells.find(c => c.k === t); return c ? (c.v < 0 ? '(' + show(c.v, c.f) + ')' : show(c.v, c.f)) : ({ '*': ' × ', '/': ' ÷ ', '+': ' + ', '-': ' − ', SQRT: '√', MAX: 'larger of ', ',': ' or ' }[t] || t); }).join('');
+  const tens = (r, a, b) => r.int(a, b) * 10;
+
+  /* Each topic: cells [label, format], f = formula, ex = the PRD example, make(r) = numbers,
+     story, hint, decide(v, ans, r) = [question, right, wrong, wrong, extra fact] */
+  const TOPICS = [
+    { id: 1, name: 'When to reorder', words: 'Demand while waiting + safety stock', page: '289', unit: 'units', icon: 'reorder', cells: [['Daily demand', ''], ['Days to arrive', ''], ['Safety stock', '']], f: 'A*B+C', ex: [40, 5, 60],
+      make: r => [r.pick([10, 20, 25, 30, 40, 50]), r.int(2, 8), tens(r, 2, 10)], ask: 'At what stock level should you reorder?', hint: 'First find what sells while you wait: A × B. Then add the safety stock.',
+      decide: (v, a, r) => { const lt = v[0] * v[1], low = r() < .5, oh = low ? lt + Math.round(v[2] / 2) : a + Math.round(a * .2 / 5) * 5 + 5; return [`You have ${fmt(oh)} on hand and nothing on order. Do you order today?`, low ? `Yes. ${fmt(oh)} is below ${fmt(a)}` : `No. ${fmt(oh)} is above ${fmt(a)}`, low ? `No. ${fmt(oh)} covers the ${v[1]}-day wait of ${fmt(lt)}` : `Yes. Order any time stock falls under ${fmt(a * 2)}`, `No. Wait until stock hits ${fmt(v[2])}`]; } },
+    { id: 2, name: 'Safety stock', words: 'Safety factor × usual spread in demand', page: '296', unit: 'units', icon: 'shield', cells: [['Safety factor', ''], ['Usual spread', '']], f: 'A*B', ex: [1.65, 40],
+      make: r => r.pick([[1.65, 20], [1.65, 40], [1.65, 60], [1.65, 80], [1.65, 100], [1.65, 200], [1.28, 25], [1.28, 50], [1.28, 100], [2.05, 20], [2.05, 40], [2.05, 60], [2.05, 100], [2.33, 100], [2.33, 200]]), ask: 'How much safety stock do you need?', hint: 'The factor says how many “spreads” of cushion you want. Multiply the two boxes.',
+      decide: (v, a, r) => { const low = r() < .5, have = low ? v[1] : Math.ceil(a * 1.3 / 5) * 5; return [`You hold ${fmt(have)} units of safety stock now. Is that enough?`, low ? `No. You need ${fmt(a)}, so you’re short` : `Yes. ${fmt(have)} is more than ${fmt(a)}`, low ? `Yes. ${fmt(have)} matches the usual spread` : `No. You need ${fmt(a * 2)} to be safe`, low ? `Yes. Any safety stock is enough` : `No. The factor of ${v[0]} is too low to use`]; } },
+    { id: 3, name: 'Days of supply', words: 'Stock on hand ÷ average daily use', page: '295', unit: 'days', icon: 'calendar', cells: [['Stock on hand', ''], ['Daily use', '']], f: 'A/B', ex: [600, 50],
+      make: r => { const d = r.pick([10, 20, 25, 40, 50]); return [d * r.int(4, 24), d]; }, ask: 'How many days will the stock last?', hint: 'Ask: how many days’ worth of B fits inside A?',
+      decide: (v, a, r) => { const ok = r() < .5, n = ok ? a - 2 : a + 3; return [`The next delivery arrives in ${n} days. Will the stock last?`, ok ? `Yes. It lasts ${fmt(a)} days` : `No. It runs out after ${fmt(a)} days`, ok ? `No. ${n} days is too long for any item` : `Yes. ${fmt(v[0])} units is plenty`, ok ? `No. It lasts ${fmt(Math.max(1, a - 3))} days` : `Yes. It lasts ${fmt(a + 4)} days`]; } },
+    { id: 4, name: 'Order up to a target', words: 'Daily demand × (review + wait days) + safety stock − on hand', page: '301', unit: 'units', icon: 'target', cells: [['Daily demand', ''], ['Days between reviews', ''], ['Days to arrive', ''], ['Safety stock', ''], ['On hand', '']], f: 'A*(B+C)+D-E', ex: [20, 7, 3, 40, 90],
+      make: r => { const d = r.pick([10, 20, 30, 40]), b = r.pick([5, 7, 10]), c = r.pick(b === 7 ? [3] : [2, 3, 5]), s = tens(r, 2, 8); return [d, b, c, s, Math.round(d * (b + c) * r.int(3, 6) / 100) * 10]; }, ask: 'How many units should you order?', hint: 'Cover the days until the next review and the wait: B + C first. Then multiply, add safety stock, take off what you have.',
+      decide: (v, a) => ['Today is review day. What do you order?', `${fmt(a)} units`, `${fmt(a + v[4])} units, the full target`, `${fmt(Math.max(5, a - v[0] * v[2]))} units, enough until the next review`] },
+    { id: 5, name: 'Inventory turns', words: 'Yearly cost of goods sold ÷ average inventory', page: '256', unit: 'turns a year', icon: 'turns', cells: [['Yearly cost of goods sold', '$'], ['Average inventory', '$']], f: 'A/B', ex: [1200000, 200000],
+      make: r => { const i = r.pick([50000, 100000, 200000, 250000, 300000]); return [i * r.int(3, 12), i]; }, ask: 'How many times a year does the stock turn over?', hint: 'Drop the same number of zeros from both boxes, then divide.',
+      decide: (v, a, r) => { const up = r() < .5, last = up ? a - 1 : a + 2; return [`Last year it was ${last} turns. What changed?`, up ? `Stock moves faster: ${fmt(a)} turns now` : `Stock moves slower: ${fmt(a)} turns now`, up ? `Stock moves slower: ${fmt(a)} turns now` : `Stock moves faster: ${fmt(a)} turns now`, `Nothing. Turns can’t be compared by year`]; } },
+    { id: 6, name: 'ABC value', words: 'Yearly units × unit cost, then rank', page: '259', unit: '$', icon: 'abc', cells: [['Yearly units', ''], ['Unit cost', '$']], f: 'A*B', ex: [2000, 15],
+      make: r => [r.pick([500, 1000, 2000, 3000, 4000]), r.pick([5, 8, 12, 15, 20, 30])], ask: 'What is this item’s yearly value?', hint: 'Multiply without the zeros first, then put them back.',
+      decide: (v, a, r) => { const big = v[0] * 3, c1 = Math.max(1, Math.floor(a * .6 / big)), hi = v[1] * 4, u2 = Math.max(10, Math.floor(a * .5 / hi / 10) * 10); return ['Which item should be watched most closely?', `This one: ${fmt(v[0])} a year at ${money(v[1])}`, `The fast seller: ${fmt(big)} a year at ${money(c1)}`, `The costly one: ${fmt(u2)} a year at ${money(hi)}`]; } },
+    { id: 7, name: 'Counts per day', words: 'Items × counts a year ÷ workdays', page: '328', unit: 'counts a day', icon: 'clip', cells: [['Items', ''], ['Counts a year, each', ''], ['Workdays a year', '']], f: 'A*B/C', ex: [500, 12, 250],
+      make: r => [r.pick([250, 500, 750, 1000]), r.pick([2, 4, 6, 12]), 250], ask: 'How many counts a day is that?', hint: 'A ÷ C is easy here. Do that first, then multiply by B.',
+      decide: (v, a, r) => { const ok = r() < .5, k = ok ? Math.ceil(a * 1.25) : Math.floor(a * .75); return [`The team can do ${k} counts a day. Is that enough?`, ok ? `Yes. The plan needs ${fmt(a)} a day` : `No. The plan needs ${fmt(a)} a day`, ok ? `No. The plan needs ${fmt(a * 2)} a day` : `Yes. The plan needs ${fmt(v[0] / v[2])} a day`, ok ? `No. Every item needs a daily count` : `Yes. Counts can wait until year end`]; } },
+    { id: 8, name: 'Record accuracy', words: 'Items within tolerance ÷ items counted', page: '324–325', unit: '%', icon: 'check', cells: [['Items within tolerance', ''], ['Items counted', '']], f: 'A/B', ex: [18, 20],
+      make: r => { const n = r.pick([20, 25, 50]); return [n - r.pick(n === 50 ? [1, 2, 3, 4, 5, 6] : [1, 2, 3, 4]), n]; }, ask: 'What percent of records are accurate?', hint: 'Scale the bottom number up to 100, then scale the top by the same amount.',
+      decide: (v, a, r) => { const p = Math.round(a * 100), ok = r() < .5, g = ok ? p - 2 : Math.min(99, p + 3); return [`The goal is ${g}%. Did you reach it?`, ok ? `Yes. Accuracy is ${p}%` : `No. Accuracy is ${p}%`, ok ? `No. ${v[1] - v[0]} item${v[1] - v[0] > 1 ? 's were' : ' was'} wrong` : `Yes. Only ${v[1] - v[0]} missed`, ok ? `No. Accuracy is ${v[0]}%` : `Yes. Accuracy is ${p + 5 > 100 ? 100 : p + 5}%`]; } },
+    { id: 9, name: 'Best order size (EOQ)', words: '√(2 × yearly demand × cost per order ÷ yearly holding cost per unit)', page: '273', unit: 'units', icon: 'eoq', cells: [['Yearly demand', ''], ['Cost per order', '$'], ['Yearly holding cost, each', '$']], f: 'SQRT(2*A*B/C)', ex: [1800, 25, 1], keys: ['2', 'SQRT(', ')'],
+      make: r => { for (; ;) { const q = r.pick([50, 100, 150, 200, 300, 400]), h = r.pick([1, 2, 4, 5]), s = r.pick([10, 20, 25, 50]), d = q * q * h / (2 * s); if (Number.isInteger(d) && d >= 200 && d <= 9000 && d % 50 === 0) return [d, s, h]; } }, ask: 'What order size costs the least overall?', hint: 'Work inside the root first: 2 × A × B ÷ C. Then ask what number times itself gives that.',
+      decide: (v, a, r) => { const big = r() < .5, now = big ? a * 2 : a / 2; return [`You order ${fmt(now)} at a time now. What would cost less?`, big ? `Smaller orders, about ${fmt(a)}` : `Bigger orders, about ${fmt(a)}`, big ? `Bigger orders, about ${fmt(now * 2)}` : `Smaller orders, about ${fmt(now / 2)}`, `No change. ${fmt(now)} is the best size`]; } },
+    { id: 10, name: 'Average forecast error (MAD)', words: 'Add the misses, ignore signs, ÷ periods', page: '230', unit: 'units', icon: 'mad', cells: [['Week 1 miss', ''], ['Week 2 miss', ''], ['Week 3 miss', ''], ['Week 4 miss', ''], ['Weeks', '']], f: '(A+B+C+D)/E', ex: [4, 2, 6, 4, 4],
+      make: r => { for (; ;) { const m = [0, 0, 0, 0].map(() => r.int(1, 12)), s = m[0] + m[1] + m[2] + m[3]; if (s % 4 === 0) return [...m, 4]; } }, ask: 'What is the average miss? The sizes are shown without signs.', hint: 'Add the four misses, then share them over 4 weeks.',
+      decide: (v, a, r) => { const worse = r() < .5, o = worse ? Math.max(1, a - 2) : a + 3; return [`Another product with similar sales has a MAD of ${o === a ? a + 3 : o}. Which is harder to forecast?`, (worse && o !== a) ? `This one. Its MAD is ${fmt(a)}` : `The other one. This MAD is ${fmt(a)}`, (worse && o !== a) ? `The other one. This MAD is ${fmt(a)}` : `This one. Its MAD is ${fmt(a * 4)}`, `Neither. Misses always cancel out`]; } },
+    { id: 11, name: 'Tracking signal', words: 'Running total of misses ÷ MAD', page: '231', unit: '', icon: 'signal', cells: [['Running total (actual − forecast)', '±'], ['MAD', '']], f: 'A/B', ex: [12, 4],
+      make: r => { const m = r.pick([2, 3, 4, 5, 8, 10]); return [m * r.pick([-6, -5, -3, -2, 2, 3, 5, 6]), m]; }, ask: 'What is the tracking signal?', hint: 'Divide, and keep the plus or minus sign.',
+      decide: (v, a) => { const lo = 'The forecast runs too low: demand keeps beating it', hi = 'The forecast runs too high: demand keeps missing it', ok = 'Nothing unusual. It’s inside the limit'; const all = Math.abs(a) < 4 ? [ok, lo, hi] : a > 0 ? [lo, hi, ok] : [hi, lo, ok]; return ['The company’s limit is ±4. What does this signal say?', ...all]; } },
+    { id: 12, name: 'Smoothed forecast', words: 'Weight × latest demand + (1 − weight) × old forecast', page: '223', unit: 'units', icon: 'smooth', cells: [['Weight', ''], ['Latest demand', ''], ['Old forecast', '']], f: 'A*B+(1-A)*C', ex: [0.2, 150, 100], keys: ['1', '(', ')'],
+      make: r => { const o = tens(r, 8, 30); return [r.pick([.1, .2, .3, .4]), o + r.pick([-1, 1]) * tens(r, 2, 6), o]; }, ask: 'What is the new forecast?', hint: 'Start at the old forecast. Move toward the latest demand by only the weight’s share of the difference.',
+      decide: (v, a) => ['What should next week’s forecast be?', `${fmt(a)}: a small step toward the latest`, `${fmt(clean((1 - v[0]) * v[1] + v[0] * v[2]))}: most weight on the latest`, `${fmt(v[1])}: the same as the latest`] },
+    { id: 13, name: 'Seasonal forecast', words: 'Seasonal index × average demand', page: '226', unit: 'units', icon: 'season', cells: [['Seasonal index', ''], ['Average demand', '']], f: 'A*B', ex: [1.2, 500],
+      make: r => [r.pick([.5, .8, .9, 1.1, 1.2, 1.3, 1.5]), r.pick([100, 200, 300, 400, 500, 600, 800])], ask: 'What is the forecast for this season?', hint: 'An index of 1 is an average season. Above 1 is busier, below 1 is quieter.',
+      decide: (v, a, r) => { const fit = r() < .5, k = fit ? Math.round(a * 1.1 / 10) * 10 : Math.round(a * .9 / 10) * 10; return [`There’s room for ${fmt(k)} units. Is that enough for the season?`, fit ? `Yes. The forecast is ${fmt(a)}` : `No. The forecast is ${fmt(a)}`, fit ? `No. The forecast is ${fmt(Math.round(k * 1.2))}` : `Yes. The forecast is ${fmt(Math.round(k * .9))}`, fit ? 'No. Seasonal items always need double' : 'Yes. An index only matters in winter']; } },
+    { id: 14, name: 'Projected balance', words: 'Last balance + planned production − the larger of orders or forecast', page: '56', unit: 'units', icon: 'balance', cells: [['Last balance', ''], ['Planned production', ''], ['Customer orders', ''], ['Forecast', '']], f: 'A+B-MAX(C,D)', ex: [60, 100, 50, 45],
+      make: r => { const c = tens(r, 4, 12), d = c + r.pick([-1, 1]) * tens(r, 1, 3), a = tens(r, 3, 9); return [a, Math.max(c, d) + tens(r, -1, 4), c, d]; }, ask: 'What will the balance be at week’s end?', hint: 'Use only one of C and D: whichever is larger.',
+      decide: (v, a, r) => { const ok = r() < .5, m = ok ? a - 10 : a + 20; return [`The balance should stay at ${fmt(m)} or more. Does this plan work?`, ok ? `Yes. It ends at ${fmt(a)}` : `No. It ends at ${fmt(a)}`, ok ? `No. It ends at ${fmt(v[0] + v[1] - v[2] - v[3])}` : `Yes. It ends at ${fmt(v[0] + v[1])}`, ok ? `No. It ends at ${fmt(v[0])}` : `Yes. It ends at ${fmt(v[0] + v[1] - Math.min(v[2], v[3]) + 20)}`]; } },
+    { id: 15, name: 'Free to promise (ATP)', words: 'Planned production − orders due before the next batch', page: '55', unit: 'units', icon: 'promise', cells: [['Planned production', ''], ['Orders, week 1', ''], ['Orders, week 2', '']], f: 'A-(B+C)', ex: [100, 40, 25],
+      make: r => { const b = r.int(4, 12) * 5, c = r.int(2, 9) * 5; return [Math.ceil((b + c + 15) / 50) * 50 + (r() < .4 ? 50 : 0), b, c]; }, ask: 'How many units can you still promise?', hint: 'Add up what’s already promised, then take it off production.',
+      decide: (v, a, r) => { const ok = r() < .5, q = ok ? Math.max(5, a - 10) : a + 10; return [`A customer wants ${fmt(q)} units before the next batch. Can you promise them?`, ok ? `Yes. ${fmt(a)} are still free` : `No. Only ${fmt(a)} are still free`, ok ? `No. All ${fmt(v[0])} are already sold` : `Yes. ${fmt(v[0])} are being made`, ok ? `No. Only ${fmt(Math.max(0, a - 15))} are still free` : `Yes. ${fmt(v[0] - v[1])} are still free`]; } },
+    { id: 16, name: 'Net requirements (MRP)', words: 'Total needed − already arriving − on hand', page: '85', unit: 'units', icon: 'net', cells: [['Total needed', ''], ['Already arriving', ''], ['On hand', '']], f: 'A-B-C', ex: [120, 30, 50],
+      make: r => { const b = tens(r, 2, 8), c = tens(r, 2, 9); return [b + c + tens(r, 2, 12), b, c]; }, ask: 'How many more do you need to get?', hint: 'Start with the full need. Take away everything you have or have coming.',
+      decide: (v, a) => ['How many do you order?', `${fmt(a)} units`, `${fmt(v[0] - v[2])} units, ignoring what’s arriving`, `${fmt(v[0])} units, the full amount`] },
+    { id: 17, name: 'Level production', words: '(Forecast + back orders + ending stock − opening stock) ÷ periods', page: '32', unit: 'units a period', icon: 'level', cells: [['Total forecast', ''], ['Back orders', ''], ['Ending stock wanted', ''], ['Opening stock', ''], ['Periods', '']], f: '(A+B+C-D)/E', ex: [600, 0, 80, 40, 4],
+      make: r => { const e = r.pick([4, 5, 6]), rate = tens(r, 8, 20), b = r.pick([0, 20, 40]), c = tens(r, 4, 10), d = tens(r, 2, 9); return [rate * e - b - c + d, b, c, d, e]; }, ask: 'How many should be made each period?', hint: 'Find the total to make first: everything needed minus what you already have. Then split it evenly.',
+      decide: (v, a, r) => { const ok = r() < .5, k = ok ? a + 10 : a - 10; return [`The line can make ${fmt(k)} a period. Is that enough?`, ok ? `Yes. You need ${fmt(a)} a period` : `No. You need ${fmt(a)} a period`, ok ? `No. You need ${fmt(a + 30)} a period` : `Yes. You need ${fmt(a - 30)} a period`, ok ? 'No. A level plan needs double the capacity' : 'Yes. Opening stock covers any shortfall']; } },
+    { id: 18, name: 'Rated capacity', words: 'Hours available × utilization × efficiency', page: '119', unit: 'hours', icon: 'capacity', cells: [['Hours available', ''], ['Utilization', '%'], ['Efficiency', '%']], f: 'A*B*C', ex: [100, .8, .9],
+      make: r => { for (; ;) { const v = [r.pick([40, 50, 80, 100, 200]), r.pick([.5, .75, .8, .9]), r.pick([.5, .8, .9, 1.1])], a = clean(v[0] * v[1] * v[2]); if (Number.isInteger(a)) return v; } }, ask: 'How many hours of work can really get done?', hint: 'Take B of the hours first, then take C of that result.',
+      decide: (v, a) => { const j = Math.round((a + v[0]) / 2); return [`This week’s jobs need ${fmt(j)} hours. Do they fit?`, `No. Rated capacity is ${fmt(a)} hours`, `Yes. ${fmt(v[0])} hours are available`, `Yes. People can always work faster`]; } },
+    { id: 19, name: 'Critical ratio', words: 'Days until due ÷ days of work left', page: '168', unit: '', icon: 'ratio', cells: [['Days until due', ''], ['Days of work left', '']], f: 'A/B', ex: [6, 8],
+      make: r => r.pick([[6, 8], [3, 4], [2, 4], [4, 8], [9, 12], [12, 8], [6, 4], [10, 5], [9, 6], [8, 4], [15, 10], [5, 10], [15, 12], [6, 5], [4, 5], [8, 10]]), ask: 'What is the critical ratio?', hint: 'Below 1 means there’s more work than time.',
+      decide: (v, a) => { const b = `It’s behind. The ratio is ${fmt(a)}`, h = `It’s ahead. The ratio is ${fmt(a)}`; return ['Is this job on schedule?', a < 1 ? b : h, a < 1 ? h : b, 'It’s exactly on time. The ratio is 1']; } },
+    { id: 20, name: 'Space used', words: 'Pallets stored ÷ pallet spaces', page: '319', unit: '%', icon: 'space', cells: [['Pallets stored', ''], ['Pallet spaces', '']], f: 'A/B', ex: [36, 45],
+      make: r => { const n = r.pick([40, 50, 60, 80, 100, 200]), p = r.pick([50, 60, 70, 75, 80, 85, 90, 95]); const v = n * p / 100; return Number.isInteger(v) ? [v, n] : [n * .8, n]; }, ask: 'What percent of the space is used?', hint: 'Shrink both numbers by the same amount until the bottom is easy, like 10 or 100.',
+      decide: (v, a, r) => { const free = v[1] - v[0], ok = r() < .5, t = ok ? Math.max(1, Math.floor(free * .6)) : Math.ceil(free * 1.4) + 1; return [`A truck brings ${t} more pallets. Will they fit?`, ok ? `Yes. ${fmt(free)} spaces are open` : `No. Only ${fmt(free)} spaces are open`, ok ? `No. ${fmt(a * 100)}% full means no room` : `Yes. It’s only ${fmt(a * 100)}% full`, ok ? `No. Only ${fmt(Math.floor(t / 2))} spaces are open` : `Yes. ${fmt(v[0])} spaces are open`]; } },
+  ];
+  const ORDER = [3, 6, 8, 1, 7, 5, 2, 4, 9, 20, 16, 14, 15, 10, 11, 12, 13, 17, 18, 19];   // easiest inventory topics first
+  const STYLES = ['number', 'build', 'decide'];
+  const topic = id => TOPICS.find(t => t.id === id);
+  function solveFrom(t, vals, style) {
+    const cells = t.cells.map((c, i) => ({ k: 'ABCDEF'[i], label: c[0], f: c[1], v: vals[i] })), map = {}; cells.forEach(c => map[c.k] = c.v);
+    const raw = clean(evaluate(t.f, map)), pct = t.unit === '%';
+    return { type: 'solve', topic: t.id, style, cells, vals: map, raw, answer: pct ? clean(raw * 100) : raw, unit: t.unit, f: t.f, keys: t.keys || (t.f.includes('(') && !t.f.includes('MAX') ? ['(', ')'] : []) };
+  }
+  const answerText = p => p.unit === '$' ? money(p.answer) : fmt(p.answer) + (p.unit === '%' ? '%' : p.unit ? ' ' + p.unit : '');
+  function makeSolve(seed, id, style) {
+    const t = topic(id);
+    for (let n = 0; n < 500; n++) {
+      const r = rng(seed + '#' + n), vals = t.make(r), p = solveFrom(t, vals, style);
+      if (!Number.isFinite(p.answer) || p.answer === 0 || (p.answer < 0 && id !== 11)) continue;
+      if (style === 'decide') {
+        const d = t.decide(vals, p.raw, r), opts = d.slice(1, 4);
+        if (new Set(opts).size < 3 || opts.some(o => /NaN|Infinity|−\d/.test(o))) continue;
+        p.ask = d[0]; const o = r.shuffle([0, 1, 2]); p.options = o.map(i => opts[i]); p.right = o.indexOf(0);
+      } else p.ask = style === 'build' && id === 14 ? t.ask + ' Pick C or D, not both.' : t.ask;
+      return p;
+    }
+    throw new Error('No solve puzzle for topic ' + id);
+  }
+  function makeDay(key) {
+    const n = dayNumber(key) - 1, s = i => '10/' + key + '|v' + GEN_VERSION + '|' + i;
+    return { key, number: n + 1, forecast: makeForecast(s(1)), count: makeCount(s(2)), solve: makeSolve(s(3), ORDER[mod(n, 20)], STYLES[mod(n, 3)]) };
+  }
+  /* Streak: days played, weekends never break it, and today still open doesn't either. */
+  function streak(played, today) {
+    let n = 0, k = today; if (!played.has(k)) k = addDays(k, -1);
+    for (let i = 0; i < 4000; i++) { if (played.has(k)) n++; else if (![0, 6].includes(weekday(k))) break; k = addDays(k, -1); if (dayUTC(k) < dayUTC(EPOCH) - 400) break; }
+    return n;
+  }
+  return { GEN_VERSION, EPOCH, rng, dateKey, dayNumber, addDays, weekday, mod, fmt, signed, money, PRODUCTS, METHODS, CAUSES, botForecast, makeForecast, scoreForecast, makeCount, fits, TOPICS, ORDER, STYLES, topic, solveFrom, makeSolve, answerText, evaluate, tokens, sameFormula, excel, pretty, withNumbers, show, makeDay, streak };
+})();
+</script>
+<script>
+/* ===== CPIM MODE: ORIGINAL PRACTICE CASES =====
+   TO PUBLISH QUESTIONS: open the app with ?review=1 (or #review), check each one against its source,
+   approve it, then press "Copy approvals" and paste the result over the APPROVED line below.
+   A case is public only when all three of its questions are listed here. */
+const APPROVED = [];
+
+const CPIM = (() => {
+  const { fmt, money } = Engine;
+  const AREAS = ['Supply chain strategy', 'Sales and operations planning', 'Demand', 'Internal supply', 'External supply', 'Inventory', 'Detailed schedules', 'Distribution', 'Quality, improvement and technology'];
+  const BOOK = 'Chapman et al. (2023), ', NEED = 'Source needed';
+  /* q(question, source, why right, right choice, [wrong choice, why wrong] x3) */
+  const q = (ask, src, why, right, ...wrong) => ({ ask, src, why, choices: [{ text: right, ok: true }, ...wrong.map(w => ({ text: w[0], why: w[1] }))] });
+  const pct = x => fmt(Math.round(x * 1000) / 10) + '%';
+
+  const CASES = [
+    (() => { // 1
+      const d = 200, L = 4, ss = 150, oh = 900, rop = d * L + ss, miss = [40, 60, 20, 40], tot = miss.reduce((a, b) => a + b), mad = tot / 4;
+      return { area: 'Inventory', title: 'Yogurt on the way',
+        story: `Maya plans yogurt for a warehouse. Stores take ${d} cases a day. New stock takes ${L} days to arrive. Safety stock is ${ss} cases. She has ${oh} on hand and nothing on order.`,
+        qs: [
+          q('What should Maya do today?', BOOK + 'p. 289', `${d} × ${L} + ${ss} = ${rop}. Stock is already below that, so it’s time to order.`,
+            `Order. ${oh} is below ${rop}`,
+            [`Wait. ${oh} covers more than ${L} days`, `${oh} does last ${fmt(oh / d)} days, but waiting would use up the safety stock.`],
+            [`Wait until stock drops to ${d * L}`, `${d * L} covers the wait only if demand is never higher than usual. It leaves out safety stock.`],
+            [`Wait until stock drops to ${ss}`, `${ss} is less than one day of demand, and the order takes ${L} days.`]),
+          q(`Demand beat the forecast by ${miss.slice(0, 3).join(', ')} and ${miss[3]} cases over four weeks. What does that tell Maya?`, BOOK + 'pp. 230–231', `The misses add to ${tot} and average ${mad}. ${tot} ÷ ${mad} = a tracking signal of ${tot / mad}, and every miss is in the same direction.`,
+            'The forecast is consistently too low',
+            ['The forecast is consistently too high', 'Demand came in above the forecast each week, so the forecast was too low.'],
+            ['The misses are normal and will cancel out', 'Normal misses land on both sides. These are all on one side.'],
+            [`The forecast is fine, since ${mad} is a small miss`, 'The average size looks small, but the one-way pattern is the problem.']),
+          q('What should she fix first?', NEED, 'The cause is the low forecast. Once it’s fixed, she can recheck how much safety stock is really needed.',
+            'The forecast, then recheck safety stock',
+            ['Safety stock, by adding 160 cases for good', 'That hides the bias and pays to hold extra stock forever.'],
+            ['The supplier, by asking for faster delivery', 'Nothing in the story says delivery is late. Demand is what was misjudged.'],
+            ['Nothing yet, until a full year of data is in', 'Four misses in one direction is already a clear signal worth acting on.'])] };
+    })(),
+    (() => { // 2
+      const n = { A: 100, B: 200, C: 500 }, t = { A: 12, B: 4, C: 1 }, days = 250, tot = n.A * t.A + n.B * t.B + n.C * t.C, per = tot / days, items = n.A + n.B + n.C, avg = (t.A + t.B + t.C) / 3, u = 2000, c = 45, cut = 60000;
+      return { area: 'Inventory', title: 'Who gets counted',
+        story: `Owen runs cycle counts at a parts warehouse, ${days} workdays a year. Items are grouped by yearly value.`,
+        table: [['Class', 'Items', 'Counts a year'], ['A', n.A, t.A], ['B', n.B, t.B], ['C', n.C, t.C]],
+        qs: [
+          q('How many counts must his team do each day?', BOOK + 'p. 328', `${fmt(n.A * t.A)} + ${fmt(n.B * t.B)} + ${fmt(n.C * t.C)} = ${fmt(tot)} counts a year. ${fmt(tot)} ÷ ${days} = ${per}.`,
+            `${per} counts a day`,
+            [`About ${Math.round(items / days)} counts a day`, `That’s ${items} items ÷ ${days}. It counts every item only once a year.`],
+            [`About ${Math.round(n.A * t.A / days)} counts a day`, 'That covers class A only and leaves out B and C.'],
+            [`About ${Math.round(items * avg / days)} counts a day`, 'That uses a plain average of 12, 4 and 1, though most items are in class C.']),
+          q('One count is 40 short. The log shows a pick of 40 with no system entry. What comes first?', BOOK + 'pp. 324–327', 'The gap matches one missing entry exactly. Confirm it, fix the record, then fix whatever let the entry be missed.',
+            'Confirm the missed pick, then correct the record',
+            ['Change the record to the count and move on', 'The number would be right today, but the same mistake would happen again.'],
+            ['Recount every item in the class before acting', 'One gap with a clear cause doesn’t call for recounting hundreds of items.'],
+            ['Widen the tolerance so a gap of 40 passes', 'That hides the error. The record would still be wrong.']),
+          q(`A new part will use ${fmt(u)} units a year at ${money(c)} each. Class A starts at ${money(cut)} a year. Where does it go?`, BOOK + 'p. 259', `${fmt(u)} × ${money(c)} = ${money(u * c)} a year, which is above ${money(cut)}.`,
+            `Class A: it’s worth ${money(u * c)} a year`,
+            [`Class C: ${money(c)} is a low price for a part`, 'Unit cost alone doesn’t set the class. Yearly value does.'],
+            [`Class B: ${fmt(u)} units is a middling volume`, 'Volume alone doesn’t set the class. Yearly value does.'],
+            ['Class C: new parts have no sales history', 'The expected yearly value is enough to place it now.'])] };
+    })(),
+    (() => { // 3
+      const D = 7200, S = 50, H = 2, now = 1200, Q = Math.sqrt(2 * D * S / H), cost = x => D / x * S + x / 2 * H, extra = cost(now) - cost(Q), price = 10, off = .02, save = D * price * off;
+      return { area: 'Inventory', title: 'A box for every order',
+        story: `Priya buys shipping cartons at ${money(price)} each. She uses ${fmt(D)} a year. Placing an order costs ${money(S)}. Holding one carton for a year costs ${money(H)}. She orders ${fmt(now)} at a time.`,
+        qs: [
+          q('What order size has the lowest total of ordering and holding costs?', BOOK + 'p. 273', `√(2 × ${fmt(D)} × ${money(S)} ÷ ${money(H)}) = √${fmt(2 * D * S / H)} = ${fmt(Q)}.`,
+            `${fmt(Q)} cartons`,
+            [`About ${fmt(Math.round(Math.sqrt(D * S / H)))} cartons`, 'That leaves out the 2 inside the square root.'],
+            [`About ${fmt(Math.round(Math.sqrt(2 * D * S)))} cartons`, `That forgets to divide by the ${money(H)} holding cost.`],
+            [`${fmt(now)} cartons, as she does now`, `At that size, holding costs ${money(now / 2 * H)} a year and ordering only ${money(D / now * S)}. The best size balances the two.`]),
+          q(`How does ordering ${fmt(now)} at a time compare with the best size?`, BOOK + 'p. 273 for EOQ; page for total cost: source needed', `At ${fmt(now)}: ${money(D / now * S)} ordering + ${money(now / 2 * H)} holding = ${money(cost(now))}. At ${fmt(Q)}: ${money(D / Q * S)} + ${money(Q / 2 * H)} = ${money(cost(Q))}.`,
+            `It costs ${money(extra)} more a year`,
+            [`It costs ${money(D / Q * S - D / now * S)} less a year`, 'That counts the savings from fewer orders but not the extra holding cost.'],
+            ['It costs the same, since the two costs trade off', 'They trade off evenly only near the best size, not at double.'],
+            ['It costs twice as much, since orders are doubled', `Total cost rises from ${money(cost(Q))} to ${money(cost(now))}, which is ${pct(extra / cost(Q))} more, not double.`]),
+          q(`The supplier offers ${pct(off)} off if she keeps ordering ${fmt(now)}. Assume holding cost stays ${money(H)}. What should she do, and why?`, NEED, `${pct(off)} of ${money(D * price)} is ${money(save)} saved. The bigger orders cost ${money(extra)} more to run. She’s ahead by ${money(save - extra)}.`,
+            `Take it: she saves ${money(save)} and pays ${money(extra)} more`,
+            [`Refuse it: ${fmt(now)} is double the best order size`, 'The best size changes once the price depends on the order size.'],
+            [`Refuse it: ${pct(off)} is too small to cover extra holding`, `It sounds small, but it applies to all ${money(D * price)} of purchases.`],
+            ['Take it: a price break always beats the best size', 'Not always. A smaller discount or a much larger order could cost more than it saves.'])] };
+    })(),
+    (() => { // 4
+      const cogs = 3000000, sales = 4000000, inv = 500000, goal = 8, t = cogs / inv, need = cogs / goal;
+      return { area: 'Inventory', title: 'Slow shelves',
+        story: `Lena manages pantry goods. Last year’s sales were ${money(sales)} and the cost of goods sold was ${money(cogs)}. Average inventory was ${money(inv)}. Her goal is ${goal} turns a year.`,
+        qs: [
+          q('How is she doing?', BOOK + 'p. 256', `${money(cogs)} ÷ ${money(inv)} = ${t} turns, below the goal of ${goal}.`,
+            `${t} turns: stock moves slower than her goal`,
+            [`${sales / inv} turns: she’s exactly at her goal`, 'That divides sales by inventory. Turns use the cost of goods sold.'],
+            [`${fmt(Math.round(inv / cogs * 100) / 100)} turns: stock barely moves at all`, 'That’s upside down: inventory ÷ cost of goods sold.'],
+            [`${t} turns: stock moves faster than her goal`, 'The number is right, but fewer turns means slower, not faster.']),
+          q(`What average inventory would give her ${goal} turns at the same cost of goods sold?`, BOOK + 'p. 256', `${money(cogs)} ÷ ${goal} = ${money(need)}.`,
+            money(need),
+            [money(sales / goal), 'That uses sales in place of the cost of goods sold.'],
+            [money(Math.round(inv * goal / t)), `That raises inventory by ${goal}/${t}. More stock means fewer turns.`],
+            [money(inv * (1 - goal / 100)), `That cuts inventory by ${goal}%, but ${goal} is a number of turns, not a percent.`]),
+          q('Which way of cutting inventory is least likely to hurt customers?', NEED, 'Items with far more stock than demand can shrink without causing shortages.',
+            'Trim items that hold far more than they sell',
+            [`Cut every item’s stock by the same ${pct(1 - need / inv)}`, 'Fast sellers would run short while slow items still sat there.'],
+            ['Remove safety stock from the fastest sellers', 'Those are the items where a shortage hurts most customers.'],
+            ['Hold trucks outside until the month has ended', 'The report looks better for a day, but nothing about the stock changes.'])] };
+    })(),
+    (() => { // 5
+      const w = .2, old = 500, act = 700, promo = 180, base = act - promo, f = (a, x) => Math.round(w * a + (1 - w) * x), plain = f(act, old), good = f(base, old);
+      return { area: 'Demand', title: 'The soup sale',
+        story: `Jonas forecasts soup using smoothing with a weight of ${w}. Last month’s forecast was ${old} cases. Actual sales were ${act}, but a one-time sale added about ${promo} of those. No sale is planned next month.`,
+        qs: [
+          q('If he puts the actual sales straight in, what is the new forecast?', BOOK + 'p. 223', `${w} × ${act} + ${1 - w} × ${old} = ${plain}.`,
+            `${plain} cases`,
+            [`${Math.round((1 - w) * act + w * old)} cases`, `The weights are switched. The ${w} belongs to the latest sales.`],
+            [`${(act + old) / 2} cases`, 'That’s a plain average, as if the weight were 0.5.'],
+            [`${act} cases`, 'That copies last month and ignores the weight.']),
+          q('What should Jonas do about the one-time sale?', NEED, `The ${promo} extra cases won’t repeat, so they shouldn’t teach the forecast anything.`,
+            `Take out the ${promo} extra cases, then update`,
+            ['Leave the number alone, because sales are sales', 'The sale was real, but the forecast is for a month without one.'],
+            ['Raise the weight so the forecast reacts faster', 'That would make the forecast chase the one-time jump even harder.'],
+            [`Use ${act} next month, in case demand stays high`, 'No sale is planned, so there’s no reason to expect that level.']),
+          q('What forecast does he get after removing the extra cases?', BOOK + 'p. 223', `${act} − ${promo} = ${base}. Then ${w} × ${base} + ${1 - w} × ${old} = ${good}.`,
+            `${good} cases`,
+            [`${Math.round((1 - w) * base + w * old)} cases`, 'The weights are switched.'],
+            [`${base} cases`, 'That’s last month’s cleaned-up sales, not a smoothed forecast.'],
+            [`${plain} cases`, `That still has the ${promo} extra cases in it.`])] };
+    })(),
+    (() => { // 6
+      const ix = [1.5, .4, .6, 1.5], avg = 2200, a1 = 3600, a2 = 960, e2 = avg * ix[1];
+      return { area: 'Demand', title: 'Ski gloves in July',
+        story: `Aisha plans ski gloves. She expects next year’s sales to average ${fmt(avg)} pairs a quarter. Past sales give these seasonal indexes.`,
+        table: [['Quarter', 'Index'], ['1', ix[0]], ['2', ix[1]], ['3', ix[2]], ['4', ix[3]]],
+        qs: [
+          q('What is her forecast for quarter 4?', BOOK + 'p. 226', `${ix[3]} × ${fmt(avg)} = ${fmt(avg * ix[3])}.`,
+            `${fmt(avg * ix[3])} pairs`,
+            [`${fmt(avg)} pairs`, 'That’s an average quarter. Quarter 4 is busier.'],
+            [`${fmt(Math.round(avg / ix[3]))} pairs`, 'That divides by the index. To add the season in, multiply.'],
+            [`${fmt(avg * 4 * ix[3])} pairs`, 'That applies the index to the whole year’s sales.']),
+          q(`Quarter 1 sales come in at ${fmt(a1)}. What does that say about sales with the season taken out?`, BOOK + 'p. 226', `${fmt(a1)} ÷ ${ix[0]} = ${fmt(a1 / ix[0])}, compared with the plan of ${fmt(avg)}.`,
+            `About ${fmt(a1 / ix[0])} a quarter, above her plan`,
+            [`About ${fmt(a1 * ix[0])} a quarter, far above her plan`, 'That multiplies by the index. To take the season out, divide.'],
+            [`About ${fmt(a1)} a quarter, far above her plan`, 'Quarter 1 is always busy, so it can’t stand for the whole year.'],
+            [`About ${fmt(avg)} a quarter, right on her plan`, `Right on plan would have been ${fmt(avg * ix[0])} in quarter 1.`]),
+          q(`Quarter 2 sales drop to ${a2}. Her manager says demand is collapsing. Is it?`, BOOK + 'p. 226', `Quarter 2 was expected to be ${ix[1]} × ${fmt(avg)} = ${fmt(e2)}. Sales of ${a2} are a little better than that.`,
+            `No. It beat the ${fmt(e2)} she expected for quarter 2`,
+            [`Yes. It fell ${pct((a1 - a2) / a1)} from quarter 1`, 'A big drop after winter is normal here. Compare it with the season’s forecast.'],
+            [`Yes. It’s under half of an average quarter`, `An index of ${ix[1]} already says quarter 2 is under half of average.`],
+            ['No. Seasonal items can’t be judged by quarter', 'They can, as long as you compare with the seasonal forecast.'])] };
+    })(),
+    (() => { // 7
+      const f = [1000, 1400, 1600, 1200], open = 400, end = 200, F = f.reduce((a, b) => a + b), rate = (F + end - open) / 4, cap = 1200;
+      const run = (r, o) => { let b = o; return f.map(x => b += r - x); }, B = run(rate, open), N = run(rate, 0), C = run(cap, open), low = B.indexOf(Math.min(...B)), nlow = N.indexOf(Math.min(...N));
+      return { area: 'Internal supply', title: 'Steady on the line',
+        story: `Tomas plans bike helmets. He wants to make the same number each month. Opening stock is ${open} and he wants ${end} left at the end.`,
+        table: [['Month', 'Forecast'], ...f.map((x, i) => [i + 1, fmt(x)])],
+        qs: [
+          q('How many should he make each month?', BOOK + 'p. 32', `(${fmt(F)} + ${end} − ${open}) ÷ 4 = ${fmt(rate)}.`,
+            `${fmt(rate)} helmets`,
+            [`${fmt(F / 4)} helmets`, 'That’s the average forecast. It ignores opening and ending stock.'],
+            [`${fmt((F - end + open) / 4)} helmets`, 'The signs are switched. Opening stock lowers what he must make.'],
+            [`${fmt(Math.max(...f))} helmets`, 'That’s the busiest month. Making that every month would leave a pile of stock.']),
+          q('With that plan, when is stock at its lowest?', BOOK + 'p. 32', `Month-end stock is ${B.map(fmt).join(', ')}. The low point is month ${low + 1}.`,
+            `Month ${low + 1}, with ${fmt(B[low])} left`,
+            [`Month ${nlow + 1}, short by ${fmt(-N[nlow])}`, `That leaves out the ${open} he starts with.`],
+            [`Month 4, with ${fmt(B[3])} left`, `Month 4 is the goal at the end, but month ${low + 1} dips lower.`],
+            [`Month 1, with ${fmt(rate - f[0])} left`, `Month 1 ends with ${fmt(B[0])} once opening stock is included.`]),
+          q(`The line can only make ${fmt(cap)} a month. What happens if he runs at that rate?`, BOOK + 'p. 32', `Month-end stock becomes ${C.map(fmt).join(', ')}. Every order is covered, but nothing is left.`,
+            `It meets the forecast but ends with ${fmt(C[3])}, not ${end}`,
+            [`It misses the forecast by ${fmt(F - cap * 4)} helmets`, `That forgets the ${open} in opening stock, which covers it.`],
+            ['It runs short in month 1, before stock builds', `Month 1 ends with ${fmt(C[0])} in stock.`],
+            [`It still ends with ${end}, just later in the year`, `Making ${fmt(rate - cap)} fewer each month adds up to ${fmt((rate - cap) * 4)} by month 4.`])] };
+    })(),
+    (() => { // 8
+      const bikes = 100, per = 2, oh = 50, sr = 40, wk = 5, L = 2, gross = bikes * per, net = gross - oh - sr, have = oh + net;
+      return { area: 'Internal supply', title: 'Two wheels each',
+        story: `Grace must build ${bikes} bikes in week ${wk}. Each bike needs ${per} wheels. She has ${oh} wheels on hand, and ${sr} more are due in week 4. A new wheel order takes ${L} weeks.`,
+        qs: [
+          q('How many more wheels does she need to order?', BOOK + 'p. 85', `${bikes} × ${per} = ${gross} wheels needed. ${gross} − ${sr} − ${oh} = ${net}.`,
+            `${net} wheels`,
+            [`${bikes - oh - sr} wheels`, `That treats ${bikes} bikes as ${bikes} wheels.`],
+            [`${gross - oh} wheels`, `That leaves out the ${sr} already on the way.`],
+            [`${gross} wheels`, 'That ignores what she has and what’s coming.']),
+          q('What is the latest week she can place the order?', NEED, `Week ${wk} − ${L} weeks = week ${wk - L}.`,
+            `Week ${wk - L}`,
+            [`Week ${wk}`, `The wheels would arrive in week ${wk + L}, after the build.`],
+            [`Week ${wk - L + 1}`, `They’d arrive in week ${wk + 1}, one week late.`],
+            [`Week ${wk - L * per}`, `That allows ${L} weeks for each of the ${per} wheels. They arrive together.`]),
+          q(`Her new order of ${net} arrives on time, but the ${sr} are delayed to week 6. How many bikes can she build in week ${wk}?`, NEED, `${oh} + ${net} = ${have} wheels. ${have} ÷ ${per} = ${have / per} bikes.`,
+            `${have / per} bikes`,
+            [`${bikes} bikes`, `The order of ${net} was sized on the ${sr} arriving too.`],
+            [`${bikes - sr} bikes`, `${sr} missing wheels is ${sr / per} missing bikes, not ${sr}.`],
+            [`${net / per} bikes`, `That leaves out the ${oh} wheels on hand.`])] };
+    })(),
+    (() => { // 9
+      const J = [['P', 6, 8], ['Q', 20, 5], ['R', 4, 4], ['S', 9, 3]], cr = J.map(j => j[1] / j[2]), hrs = 80, u = .75, e = .9, rated = Math.round(hrs * u * e * 10) / 10, load = 60;
+      return { area: 'Detailed schedules', title: 'Which job goes first',
+        story: 'Ravi runs a small machine shop. Four jobs are waiting this morning. His rule is to start the job with the lowest critical ratio.',
+        table: [['Job', 'Days until due', 'Days of work left'], ...J],
+        qs: [
+          q('Which job goes first?', BOOK + 'p. 168', `Days until due ÷ days of work left: ${J.map((j, i) => j[0] + ' ' + fmt(cr[i])).join(', ')}. P is lowest.`,
+            `Job P, with a ratio of ${fmt(cr[0])}`,
+            ['Job R, because it’s due the soonest', `R has just enough time (ratio ${cr[2]}). P has less than it needs.`],
+            ['Job S, because it has the least work left', `S has plenty of time (ratio ${cr[3]}).`],
+            [`Job Q, with a ratio of ${cr[1]}`, 'That’s the highest ratio, so Q can wait the longest.']),
+          q(`What does Job P’s ratio of ${fmt(cr[0])} mean?`, BOOK + 'p. 168', `It has ${J[0][2]} days of work and ${J[0][1]} days to do it in.`,
+            'It’s behind: there’s more work than time',
+            [`It’s ahead: ${pct(1 - cr[0])} of the time is spare`, 'Below 1 means too little time, not spare time.'],
+            [`It’s ${pct(cr[0])} complete, with the rest to do`, 'The ratio compares time with work left. It doesn’t show how much is finished.'],
+            [`It’s late: it was due ${fmt(cr[0])} days ago`, `It’s still ${J[0][1]} days from its due date.`]),
+          q(`One machine has ${hrs} hours available this week, ${pct(u)} utilization and ${pct(e)} efficiency. The work needs ${load} hours. Does it fit?`, BOOK + 'p. 119', `${hrs} × ${pct(u)} × ${pct(e)} = ${rated} hours, which is ${fmt(load - rated)} short of ${load}.`,
+            `No. It’s ${fmt(load - rated)} hours over`,
+            [`Yes. There are ${hrs - load} hours to spare`, 'That uses all available hours, with no lost time.'],
+            ['Yes. It fits exactly, with none to spare', `That uses utilization only: ${hrs} × ${pct(u)} = ${hrs * u}.`],
+            [`Yes. There are ${fmt(hrs * e - load)} hours to spare`, `That uses efficiency only: ${hrs} × ${pct(e)} = ${hrs * e}.`])] };
+    })(),
+    (() => { // 10
+      const sp = 1200, now = 1020, inn = 120, out = 30, lim = .9, after = now + inn - out, over = after - sp * lim, stock = 400, n1 = 300, n2 = 200, share = stock / (n1 + n2);
+      return { area: 'Distribution', title: 'No room at the dock',
+        story: `Noor runs a distribution centre with ${fmt(sp)} pallet spaces. ${fmt(now)} are full. Tomorrow ${out} pallets ship out in the morning, then ${inn} arrive. Her rule is to stay at ${pct(lim)} full or less.`,
+        qs: [
+          q('Where will she stand after the delivery?', BOOK + 'p. 319', `${fmt(now)} − ${out} + ${inn} = ${fmt(after)}. ${fmt(after)} ÷ ${fmt(sp)} = ${pct(after / sp)}. The limit is ${fmt(sp * lim)} pallets.`,
+            `${pct(after / sp)} full, ${over} pallets over her limit`,
+            [`${pct(now / sp)} full, ${fmt(sp * lim - now)} pallets under her limit`, 'That’s today, before anything moves.'],
+            [`${pct((now + inn) / sp)} full, ${fmt(now + inn - sp * lim)} pallets over her limit`, `That forgets the ${out} pallets leaving first.`],
+            [`${pct((now - out) / sp)} full, ${fmt(sp * lim - now + out)} pallets under her limit`, `That forgets the ${inn} pallets arriving.`]),
+          q('Stores have room to take some of their stock early. What is the best way to stay within her rule tomorrow?', NEED, `She’s only ${over} pallets over, so moving that many out first solves it without refusing goods or losing safe space.`,
+            `Send stores ${over} more pallets before the truck unloads`,
+            [`Refuse all ${inn} pallets and rebook the truck`, `She’s only over by ${over}, and refusing everything could cause shortages.`],
+            [`Put the extra ${over} pallets in the aisles overnight`, 'Blocked aisles are a safety risk and slow every pick.'],
+            [`Raise the limit to ${pct(lim + .05)} until the space clears`, 'That breaks the rule it was meant to keep, and the crowding stays.']),
+          q(`Two smaller warehouses need ${n1} and ${n2} cases of tea. She has only ${stock}. She wants each to get the same percent of its need. How should she split it?`, NEED, `${stock} ÷ ${n1 + n2} = ${pct(share)}. ${pct(share)} of ${n1} is ${n1 * share}, and ${pct(share)} of ${n2} is ${n2 * share}.`,
+            `${n1 * share} and ${n2 * share}`,
+            [`${stock / 2} and ${stock / 2}`, `Equal amounts give the first ${pct(stock / 2 / n1)} of its need and the second ${pct(stock / 2 / n2)}.`],
+            [`${n1 - 50} and ${n2 - 50}`, `Cutting 50 from each leaves the first at ${pct((n1 - 50) / n1)} and the second at ${pct((n2 - 50) / n2)}.`],
+            [`${n1} and ${stock - n1}`, 'That fills the bigger need and gives the other only half of what it needs.'])] };
+    })(),
+  ];
+  /* Put the right answer in a mixed but fixed position, the same on every phone. */
+  const spots = Engine.rng('cpim-spots').shuffle(Array.from({ length: CASES.length * 3 }, (_, i) => i % 4));
+  CASES.forEach((c, i) => { c.n = i + 1; c.qs.forEach((x, j) => {
+    x.id = `c${i + 1}q${j + 1}`; x.area = c.area; const w = Engine.rng('mix' + x.id).shuffle(x.choices.slice(1)); w.splice(spots[i * 3 + j], 0, x.choices[0]); x.choices = w; x.right = spots[i * 3 + j]; }); });
+  const isPublic = (c, ok) => c.qs.every(x => ok.has(x.id));
+  return { AREAS, CASES, isPublic };
+})();
+</script>
+<script>
+/* ===== THE APP ===== */
+{
+  const E = Engine, { fmt, signed } = E;
+  const SITE_URL = 'https://markfourman.github.io/bin-there-count-that/';   // change if your repo has another name
+  const LINKS = [['Design Modularity Slider', 'https://markfourman.github.io/design-modularity-slider/'], ['Cargo Voyage', 'https://markfourman.github.io/cargo-voyage/'], ['Canada Free Trade Map', 'https://markfourman.github.io/canada-fta-map/']];
+  const $ = s => document.querySelector(s), app = $('#app'), KEY = 'binthere.v1';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const framed = (() => { try { return self !== top; } catch (e) { return true; } })();
+
+  /* ---- saved data ---- */
+  const blank = () => ({ days: {}, skill: {}, set: { theme: 'auto', sound: false, still: false }, cpim: {}, approvals: [] });
+  let S = blank(), canSave = true;
+  try { localStorage.setItem(KEY + '.t', '1'); localStorage.removeItem(KEY + '.t'); const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(blank(), JSON.parse(raw)); } catch (e) { canSave = false; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { canSave = false; } };
+  let today = E.dateKey(new Date());
+  const days = {}, puzzleDay = k => days[k] || (days[k] = E.makeDay(k));
+  const dayState = k => S.days[k] || (S.days[k] = {});
+  const dayDone = d => !!(d && d.f && d.c && d.c.done && d.s && d.s.done);
+  const playedSet = () => new Set(Object.keys(S.days).filter(k => dayDone(S.days[k])));
+  function skill(key, good) { const o = S.skill[key] || (S.skill[key] = { n: 0, ok: 0, run: 0, weak: false, clean: false }); o.n++; if (good) { o.ok++; o.run++; o.clean = true; if (o.run >= 2) o.weak = false; } else { o.weak = true; o.run = 0; } save(); }
+  function applySettings() { const r = document.documentElement; if (S.set.theme === 'auto') { if (r.dataset.mine) { delete r.dataset.theme; delete r.dataset.mine; } } else { r.dataset.theme = S.set.theme; r.dataset.mine = 1; } document.body.classList.toggle('still', S.set.still); }
+  let ac; function beep(ok) { if (!S.set.sound) return; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); (ok ? [523, 784] : [240, 180]).forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .11; o.type = ok ? 'triangle' : 'sine'; o.frequency.value = f; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .18); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .2); }); } catch (e) { } }
+  let toastT; function toast(m) { let t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.append(t); } t.textContent = m; clearTimeout(toastT); toastT = setTimeout(() => t.remove(), 2600); }
+  async function copy(text, done) { try { await navigator.clipboard.writeText(text); toast(done || 'Copied'); return true; } catch (e) { const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e2) { } t.remove(); toast(ok ? done || 'Copied' : 'Copying is blocked here. Select the text instead.'); return ok; } }
+
+  /* ---- drawings ---- */
+  const bot = (mood = 'ok', cls = '') => { const mouth = { ok: 'M44 53q11 7 22 0', win: 'M42 51q13 13 26 0z', sad: 'M45 57q10-7 20 0' }[mood]; return `<svg class="${cls}" viewBox="0 0 120 150" aria-hidden="true"><g stroke="#16202e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="20" y="126" width="72" height="20" rx="10" fill="#3b4656"/><g fill="#aab4c0"><circle cx="32" cy="136" r="5"/><circle cx="56" cy="136" r="5"/><circle cx="80" cy="136" r="5"/></g><path d="M26 84H86V126H26z" fill="#1b4fb3"/><path d="M34 84V126M78 84V126" stroke="#ffcf24" stroke-width="7"/><path d="M26 92Q8 96 12 114" fill="none" stroke-width="8"/><path d="M26 92Q8 96 12 114" fill="none" stroke="#7d8a9b" stroke-width="3"/><path d="M50 74H62V84H50z" fill="#7d8a9b"/><rect x="22" y="26" width="68" height="48" rx="12" fill="#eef2f6"/><rect x="30" y="34" width="52" height="30" rx="7" fill="#16202e"/><path d="M18 28Q20 4 56 4T94 28z" fill="#f2600c"/><path d="M12 28H100" stroke-width="6"/><path d="M50 5V22M62 5V22" stroke-width="2.5"/></g><g fill="#7ff0ff"><rect x="42" y="40" width="7" height="9" rx="2"/><rect x="63" y="40" width="7" height="9" rx="2"/></g><path d="${mouth}" fill="${mood === 'win' ? '#7ff0ff' : 'none'}" stroke="#7ff0ff" stroke-width="2.5" stroke-linecap="round"/><g stroke="#16202e" stroke-width="2.5" stroke-linejoin="round"><path d="M86 92Q98 96 98 104" fill="none" stroke-width="8"/><path d="M86 92Q98 96 98 104" fill="none" stroke="#7d8a9b" stroke-width="3"/><rect x="84" y="98" width="30" height="36" rx="3" fill="#dba561"/><rect x="88" y="104" width="22" height="26" fill="#fff"/><path d="M94 98V94H104V98" fill="#7d8a9b"/><path d="M91 111l2 2 4-4M91 121l2 2 4-4M100 112h7M100 122h7" fill="none" stroke-width="2"/></g></svg>`; };
+  const svg = (p, vb = '0 0 24 24') => `<svg viewBox="${vb}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const I = { today: svg('<path d="M4 21V3M20 21V3M4 12h16M4 20h16"/><path d="M7 7h5v5H7zM13 15h4v5h-4z"/>'), practice: svg('<path d="M4 12a8 8 0 1 1 3 6.2M4 19v-5h5"/>'), cpim: svg('<path d="M4 4h16v12H9l-5 4z"/><path d="M8 8h8M8 12h5"/>'), formulas: svg('<path d="M4 5h16v14H4zM4 10h16M10 5v14"/>'), stats: svg('<path d="M4 20h16M7 20v-6M12 20V6M17 20v-9"/>'), gear: svg('<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'), back: svg('<path d="M15 5l-7 7 7 7"/>') };
+  const bx = (x, y, w = 26, h = 22) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#dba561" stroke="#8a5a22" stroke-width="2"/><path d="M${x} ${y + 6}h${w}" stroke="#8a5a22" stroke-width="1.5"/>`;
+  const BAYS = [
+    `<svg viewBox="0 0 110 92" aria-hidden="true">${[30, 42, 36, 54, 48].map((h, i) => `<rect x="${9 + i * 15}" y="${92 - h}" width="11" height="${h}" fill="#1b4fb3"/>`).join('')}<rect x="84" y="24" width="15" height="68" fill="#ffcf24" stroke="#16202e" stroke-width="2" stroke-dasharray="4 3"/><path d="M88 14q0-6 4-6t4 5q0 3-4 5v2" fill="none" stroke="#16202e" stroke-width="3"/></svg>`,
+    `<svg viewBox="0 0 110 92" aria-hidden="true">${[8, 41, 74].map(x => bx(x, 68, 28, 24)).join('')}${[24, 57].map(x => bx(x, 44, 28, 24)).join('')}${bx(41, 20, 28, 24)}</svg>`,
+    `<svg viewBox="0 0 110 92" aria-hidden="true"><g stroke="#16202e" stroke-width="2"><path d="M10 26h90v48H10z" fill="#fff"/><path d="M10 26h90v14H10z" fill="#c9d8f5"/><path d="M70 40h30v34H70z" fill="#ffcf24"/><path d="M40 26v48M70 26v48"/></g><g font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="20" text-anchor="middle" fill="#16202e"><text x="25" y="64">60</text><text x="55" y="64">50</text><text x="85" y="64">?</text></g></svg>`];
+  /* small picture for each formula */
+  const bars = (a, hi) => a.map((h, i) => `<rect x="${4 + i * 11}" y="${32 - h}" width="8" height="${h}" fill="${i === hi ? '#f2600c' : 'var(--bluet)'}" stroke="none"/>`).join('');
+  const b2 = (x, y, w, h, c = '#dba561') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" stroke="#8a5a22" stroke-width="1.5"/>`;
+  const PIC = { reorder: '<path d="M3 5L28 26V5"/><path d="M3 18H42" stroke="#f2600c" stroke-dasharray="4 3"/>', shield: '<path d="M22 3l13 5v9c0 8-7 12-13 14C16 29 9 25 9 17V8z"/><path d="M16 17l4 4 8-9" stroke="#f2600c"/>', calendar: '<path d="M8 6h28v24H8zM8 13h28M15 3v6M29 3v6"/><path d="M14 19h4M22 19h4M14 25h4" stroke="#f2600c"/>', target: '<circle cx="22" cy="17" r="13"/><circle cx="22" cy="17" r="7"/><circle cx="22" cy="17" r="2" stroke="#f2600c"/>', turns: b2(16, 11, 12, 12) + '<path d="M8 17a14 14 0 0 1 26-7M36 17a14 14 0 0 1-26 7M34 4v7h-7M10 30v-7h7"/>', abc: bars([28, 0, 15, 0], 0) + '<rect x="26" y="25" width="8" height="7" fill="var(--bluet)" stroke="none"/><path d="M2 32h40"/>', clip: '<path d="M11 6h22v26H11zM17 3h10v6H17z"/><path d="M16 16l2 2 4-4M16 25l2 2 4-4" stroke="#f2600c"/>', check: '<circle cx="22" cy="17" r="13"/><path d="M16 17l5 5 8-10" stroke="#f2600c"/>', eoq: '<path d="M5 4q4 20 34 24M5 29L39 8"/><circle cx="18" cy="21" r="3" stroke="#f2600c"/>', mad: '<path d="M3 17h38"/><path d="M9 17V7M18 17v9M27 17V4M36 17v7" stroke="#f2600c" stroke-width="4"/>', signal: '<path d="M3 6h38M3 28h38" stroke-dasharray="4 3"/><path d="M4 18l9-2 9-4 9-3 8-6" stroke="#f2600c"/>', smooth: '<path d="M3 24L12 8l8 18 9-20 11 16" stroke-dasharray="3 3"/><path d="M3 20q18-6 38-4" stroke="#f2600c"/>', season: bars([26, 10, 13, 27], 3), balance: '<path d="M22 5v25M12 30h20M7 10h30"/><path d="M2 20h10L7 10zM32 20h10l-5-10z" stroke="#f2600c"/>', promise: b2(4, 14, 14, 14) + b2(20, 14, 14, 14, '#fff') + '<path d="M23 21l3 3 6-7" stroke="#f2600c"/>', net: '<path d="M4 6h36M4 14h22M4 22h12"/><path d="M4 30h9" stroke="#f2600c" stroke-width="4"/>', level: bars([20, 20, 20, 20]) + '<path d="M2 12h40" stroke="#f2600c"/>', capacity: '<path d="M5 28a17 17 0 0 1 34 0z"/><path d="M22 28l9-11" stroke="#f2600c"/>', ratio: '<circle cx="22" cy="18" r="13"/><path d="M22 10v8l6 4" stroke="#f2600c"/>', space: '<path d="M6 3v29M38 3v29M6 17h32M6 31h32"/>' + b2(9, 7, 9, 9) + b2(20, 7, 9, 9) + b2(9, 21, 9, 9) };
+  const pg = t => (/–/.test(t.page) ? 'pp. ' : 'p. ') + t.page;
+  const pic = k => svg(PIC[k], '0 0 44 34');
+
+  /* ---- moving between screens ---- */
+  let view = '', cur = null, inp = '', cp = null, tick = 0;
+  const TABS = [['today', 'Today'], ['practice', 'Practice'], ['cpim', 'CPIM'], ['formulas', 'Formulas'], ['stats', 'Stats']];
+  function go(v) { if (location.hash.slice(1) === v) route(); else location.hash = v; }
+  function route() {
+    clearInterval(tick); let v = location.hash.slice(1) || 'today'; const m = v.match(/^case-(\d+)$/);
+    if (m) { if (!cp || cp.kind !== 'case' || cp.c.n !== +m[1]) openCase(+m[1], false); v = 'case'; }
+    if (!VIEWS[v] || (v === 'round' && !(cur && cur.practice)) || (v === 'exam' && !(cp && cp.kind === 'exam'))) v = 'today';
+    view = v; draw(true);
+  }
+  function draw(moved) {
+    document.body.classList.toggle('play', ['forecast', 'count', 'solve', 'round', 'case', 'exam'].includes(view));
+    app.innerHTML = (canSave ? '' : '<p class="warn">Saving is blocked in this browser. You can still play, but your scores won’t be kept.</p>') + VIEWS[view]();
+    $('nav').innerHTML = TABS.map(([k, n]) => `<button data-a="go" data-v="${k}"${k === view ? ' aria-current="page"' : ''}>${I[k]}${n}</button>`).join('');
+    if (AFTER[view]) AFTER[view]();
+    const f = $(moved ? 'h1' : '[data-focus]') || $('h1'); if (f && ready) { f.tabIndex = -1; f.focus({ preventScroll: true }); if (moved) scrollTo(0, 0); else if (f.dataset.focus !== undefined) f.scrollIntoView({ block: 'nearest', behavior: S.set.still ? 'auto' : 'smooth' }); }
+  }
+  let ready = false;
+  const head = (t, back, extra = '') => `<div class="top">${back ? `<button class="icon" data-a="go" data-v="${back}" aria-label="Back">${I.back}</button>` : ''}<h1>${t}</h1>${extra}</div>`;
+  const FOOT = '<footer>All products and numbers are made up.</footer>';
+  const verdict = (ok, title, pts, body) => `<div class="res pop ${ok === true ? 'ok' : ok === false ? 'no' : ''}" role="status"><h3 data-focus>${title}${pts === null ? '' : `<span>${pts} points</span>`}</h3>${body}</div>`;
+
+  /* ---- TODAY ---- */
+  const longDate = k => new Date(k + 'T12:00:00').toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' });
+  function dayPoints(d) { return (d.f ? d.f.pts : 0) + (d.c && d.c.done ? d.c.pts : 0) + (d.s && d.s.done ? d.s.pts : 0); }
+  const nextPuzzle = d => !d.f ? 'forecast' : !(d.c && d.c.done) ? 'count' : !(d.s && d.s.done) ? 'solve' : null;
+  function vToday() {
+    const p = puzzleDay(today), d = S.days[today] || {}, nx = nextPuzzle(d), st = E.streak(playedSet(), today), names = ['forecast', 'count', 'solve'];
+    const sc = [d.f && d.f.pts, d.c && d.c.done ? d.c.pts : undefined, d.s && d.s.done ? d.s.pts : undefined], sub = ['Beat the Bot', 'Find the gap', 'Fill the box'];
+    const wk = Object.values(S.skill).filter(o => o.weak).length, label = nx === 'forecast' ? 'Start today’s puzzles' : nx ? 'Continue: ' + nx : 'See today’s result';
+    return `<div class="hero"><div><div class="meta"><span>Day ${p.number} · ${longDate(today)}</span><button class="icon" data-a="go" data-v="options" aria-label="Settings">${I.gear}</button></div><h1>Bin There,<br>Count That</h1>${bot(nx ? 'ok' : 'win', 'bot bob')}</div></div>
+      <div style="background:var(--yel);padding:0 16px"><div class="rackbay">${names.map((n, i) => { const lock = sc[i] === undefined && n !== nx; return `<button class="bay" data-a="go" data-v="${n}"${lock ? ' disabled' : ''}>${BAYS[i]}<b>${i + 1}. ${n[0].toUpperCase() + n.slice(1)}</b><i>${sc[i] !== undefined ? '✓ ' + sc[i] + ' points' : lock ? 'Up next' : sub[i]}</i></button>`; }).join('')}</div></div><div class="floor"><div></div></div>
+      <main><button class="btn" data-a="go" data-v="${nx || 'result'}">${label}</button>
+      <div class="facts"><div><span class="big">${nx === 'forecast' ? '0' : dayPoints(d)}</span><span>of 300 today</span></div><div><span class="big">${st}</span><span>day streak</span></div><div><span class="big">${wk}</span><span>weak spot${wk === 1 ? '' : 's'}</span></div></div>
+      <p class="small">Three short puzzles. Everyone gets the same ones each day. Weekends don’t break your streak.</p>
+      <h2>Studying for the CPIM?</h2><p>Harder workplace stories, with their own score.</p><button class="btn alt" data-a="go" data-v="cpim">Open CPIM mode</button></main>${FOOT}`;
+  }
+
+  /* ---- PUZZLES: shared set-up ---- */
+  function startDaily(kind) {
+    const k = today, d = S.days[k] || {}, nx = nextPuzzle(d), order = ['forecast', 'count', 'solve'];
+    if (nx && order.indexOf(kind) > order.indexOf(nx)) kind = nx;
+    const slot = { forecast: 'f', count: 'c', solve: 's' }[kind], p = puzzleDay(k)[kind];
+    if (!cur || cur.practice || cur.key !== k || cur.kind !== kind) { cur = { kind, key: k, p, st: d[slot] || {}, n: puzzleDay(k).number }; inp = ''; }
+    cur.save = () => { const D = dayState(k); D.v = E.GEN_VERSION; D[slot] = cur.st; save(); };
+    return cur;
+  }
+  let roundN = 0;
+  function startPractice(what) { let kind = what, p; const seed = 'practice' + Date.now() + '/' + roundN++, r = E.rng(seed); if (what === 'forecast') p = E.makeForecast(seed); else if (what === 'count') p = E.makeCount(seed); else if (what.startsWith('c:')) { kind = 'count'; p = E.makeCount(seed, what.slice(2)); } else { kind = 'solve'; const id = what === 'solve' ? r.pick(E.TOPICS).id : +what.slice(2); p = E.makeSolve(seed, id, r.pick(E.STYLES)); } cur = { kind, what, p, st: {}, practice: true, save() { } }; inp = ''; go('round'); }
+  const PLAY = { forecast: vForecast, count: vCount, solve: vSolve };
+  const barTop = (name) => `<div class="top"><button class="icon" data-a="go" data-v="${cur.practice ? 'practice' : 'today'}" aria-label="Back">${I.back}</button><h1>${name}</h1><span class="small">${cur.practice ? 'Practice' : 'Day ' + cur.n}</span></div>`;
+  const nextBtn = () => cur.practice ? `<button class="btn" data-a="again">Another one</button><button class="btn alt" data-a="go" data-v="practice">Back to practice</button>` : (() => { const nx = nextPuzzle(S.days[cur.key] || {}); return `<button class="btn" data-a="go" data-v="${nx || 'result'}">${nx ? 'Next: ' + nx : 'See your day'}</button>`; })();
+  const pad = k => `<div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, k, 0, '⌫'].map(x => `<button data-a="pad" data-k="${x}"${x === '⌫' ? ' aria-label="Delete"' : x === '±' ? ' aria-label="Plus or minus"' : x === '.' ? ' aria-label="Decimal point"' : ''}>${x}</button>`).join('')}</div>`;
+  const disp = l => `<div class="disp"><span>${l}</span><b id="disp" aria-live="polite">${esc(inp).replace('-', '−') || '?'}</b></div>`;
+  function press(k) { if (!$('#disp')) return; if (k === '⌫') inp = inp.slice(0, -1); else if (k === '±') inp = inp[0] === '-' ? inp.slice(1) : '-' + inp; else if (k === '.') { if (!inp.includes('.')) inp += (inp && inp !== '-' ? '' : '0') + '.'; } else if (inp.replace(/\D/g, '').length < 9) inp = (inp === '0' ? '' : inp === '-0' ? '-' : inp) + k; $('#disp').textContent = inp.replace('-', '−') || '?'; }
+  const typed = () => { const v = inp === '' || inp === '-' ? NaN : Number(inp); if (Number.isNaN(v)) toast('Enter a number first'); return v; };
+
+  /* ---- FORECAST ---- */
+  function chart(p, guess, actual) {
+    const n = 13, top = Math.max(...p.sales, p.bot, guess, actual || 0) * 1.02, H = 172, base = 150, y = v => base - v / top * 122, w = 26, extra = actual ? 2 : 1, W = 12 * w + extra * 34 + 10;
+    const bar = (x, v, bw, fill, st, lab, bold) => `<rect x="${x}" y="${y(v)}" width="${bw}" height="${base - y(v)}" fill="${fill}" ${st}/><text x="${x + bw / 2}" y="${y(v) - 5}" text-anchor="middle" font-size="${bold ? 14 : 11.5}" font-weight="${bold ? 700 : 500}" fill="currentColor">${fmt(v)}</text><text x="${x + bw / 2}" y="166" text-anchor="middle" font-size="${bold ? 13 : 11.5}" fill="currentColor" ${bold ? 'font-weight="700"' : 'opacity=".75"'}>${lab}</text>`;
+    const gx = 12 * w + 8, by = y(p.bot);
+    return `<svg class="chart num" viewBox="0 0 ${W} ${H}" role="img" aria-label="Sales for 12 weeks: ${p.sales.join(', ')}. The Bot says ${p.bot}. You say ${guess}.${actual ? ' Actual: ' + actual + '.' : ''}">${p.sales.map((v, i) => bar(i * w + 2, v, w - 5, 'var(--bluet)', '', i + 1)).join('')}${bar(gx, guess, 30, '#f2600c', '', 'You', 1)}${actual ? bar(gx + 34, actual, 30, 'var(--good)', '', 'Real', 1) : ''}<path d="M${gx - 4} ${by}H${W}" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 4"/><path d="M0 ${base}H${W}" stroke="currentColor" stroke-width="1.5"/></svg>`;
+  }
+  const botWhy = p => { const s = p.sales; return p.method === 'last' ? `It copied last week: ${fmt(s[11])}.` : p.method === 'avg3' ? `(${fmt(s[9])} + ${fmt(s[10])} + ${fmt(s[11])}) ÷ 3 = ${fmt(p.bot)}.` : p.method === 'cycle' ? `It copied week 9, four weeks back: ${fmt(s[8])}.` : `Each week it mixed 30% of new sales with 70% of its last forecast, ending at ${fmt(p.bot)}.`; };
+  const vsBot = (g, b) => g === b ? 'Same as the Bot' : (g > b ? '+' : '−') + Math.round(Math.abs(g - b) / b * 100) + '% from the Bot';
+  function vForecast() {
+    const { p, st } = cur, done = st.g !== undefined, g = done ? st.g : cur.g || (cur.g = p.bot), m = E.METHODS[p.method];
+    const h = barTop('Forecast') + `<p style="margin-top:0">How many <b>${p.product.toLowerCase()}</b> (${p.unit}) will sell in week 13?</p><div class="clue">${p.product}: ${p.clue}</div>`;
+    if (!done) return `<main>${h}<div id="chart">${chart(p, g)}</div><p class="small" style="margin:0">The dashed line is the Bot’s forecast.</p><div class="yours"><span class="big num" id="g">${fmt(g)}</span><b id="gv">${vsBot(g, p.bot)}</b></div>
+      <input type="range" id="slide" min="${p.min}" max="${p.max}" value="${g}" aria-label="Your forecast"><div class="step">${[-10, -1, 1, 10].map(x => `<button data-a="nudge" data-n="${x}">${signed(x).replace('-', '−')}</button>`).join('')}</div>
+      <div class="say">${bot()}<p>I say <b>${fmt(p.bot)}</b>. I use: ${m.rule[0].toLowerCase() + m.rule.slice(1)}. I can’t see the clue.</p></div>
+      <button class="btn" data-a="lockF" id="lockF">${g === p.bot ? 'Trust the Bot' : 'Lock in ' + fmt(g)}</button></main>${FOOT}`;
+    const r = E.scoreForecast(p, st.g), t = { win: 'You beat the Bot', tie: st.g === p.bot ? 'You tied by trusting the Bot' : 'You tied the Bot', loss: 'The Bot wins this one' }[r.vs];
+    const real = p.kind !== 'noise', lesson = real ? `The clue was real. It pushed demand ${p.kind} about ${Math.round(Math.abs(p.effect) * 100)}%, and the Bot couldn’t know. A strong reason deserves a big move.` : 'The clue was noise. It gave no reason to buy more or less, so the best move was to leave the forecast alone.';
+    return `<main>${h}${chart(p, st.g, p.actual)}${verdict(r.vs === 'loss' ? false : r.vs === 'win' ? true : null, t, st.pts, `<p>Real sales were <b>${fmt(p.actual)}</b>. You missed by ${fmt(r.err)} (${fmt(Math.round(r.pct * 10) / 10)}%). The Bot missed by ${fmt(r.botErr)}.</p>`)}
+      <div class="say">${bot(r.vs === 'loss' ? 'win' : r.vs === 'win' ? 'sad' : 'ok')}<p>${lesson}</p></div><p class="small"><b>How the Bot got ${fmt(p.bot)}:</b> ${m.name.toLowerCase()}. ${botWhy(p)}</p>${nextBtn()}</main>${FOOT}`;
+  }
+  function setG(v) { const p = cur.p; cur.g = Math.max(p.min, Math.min(p.max, Math.round(v))); $('#chart').innerHTML = chart(p, cur.g); $('#g').textContent = fmt(cur.g); $('#gv').textContent = vsBot(cur.g, p.bot); $('#slide').value = cur.g; $('#lockF').textContent = cur.g === p.bot ? 'Trust the Bot' : 'Lock in ' + fmt(cur.g); }
+
+  /* ---- COUNT ---- */
+  function rack(p, tap) { const c = `<span>${p.size}</span>`; let i = 0; return `<div class="shelf" role="group" aria-label="Rack with ${p.rows.length} shelves of full cases and one tray of loose units">${p.rows.map((n, r) => `<div class="row">${Array.from({ length: n }, () => `<button class="case" ${tap ? `data-a="mark" aria-pressed="${!!(cur.marks && cur.marks[i])}" data-i="${i++}"` : 'disabled'} aria-label="Case of ${p.size}, shelf ${r + 1}">${c}</button>`).join('')}</div>`).join('')}<div class="row"><button class="loose" ${tap ? `data-a="mark" data-i="L" aria-pressed="${!!(cur.marks && cur.marks.L)}"` : 'disabled'} aria-label="${p.loose} loose units">${'<i></i>'.repeat(p.loose)}</button></div></div>`; }
+  function logTable(p) {
+    const mv = e => e.paper === null ? 'none' : e.cases ? `+${e.cases} × ${p.size}` : signed(e.paper), sy = e => e.sys === null ? 'no entry' : signed(e.sys);
+    return `<table><thead><tr><th>Log</th><th>Paperwork</th><th>System</th></tr></thead><tbody><tr><td>Start</td><td>${fmt(p.open)}</td><td>${fmt(p.open)}</td></tr>${p.log.map(e => `<tr><td>${e.kind === 'pick' ? 'Pick' : 'Delivery'} ${e.doc}</td><td>${mv(e)}</td><td>${sy(e)}</td></tr>`).join('')}<tr class="tot"><td>System record</td><td></td><td>${fmt(p.record)}</td></tr></tbody></table><p class="small">Bin next door: system ${fmt(p.next.record)}, counted ${fmt(p.next.count)}.</p>`;
+  }
+  function causeWhy(p) {
+    const g = Math.abs(p.gap), L = p.log;
+    if (p.cause === 'none') return `A gap of ${g} is inside the allowed ${fmt(p.allowed)}. Chasing it would cost more than it’s worth.`;
+    if (p.cause === 'pick') { const e = L.find(e => e.sys === null); return `Pick ${e.doc} took ${g} units, but the system never heard about it. So the count is low by exactly ${g}.`; }
+    if (p.cause === 'delivery') { const e = L.find(e => e.sys === null); return `Delivery ${e.doc} brought ${e.cases} × ${p.size} = ${g} units, but nobody entered it. So the count is high by exactly ${g}.`; }
+    if (p.cause === 'twice') { const e = L.find(e => e.paper === null); return `${e.kind === 'pick' ? 'Pick' : 'Delivery'} ${e.doc} is in the system twice, but it happened once. The gap equals that one entry: ${g}.`; }
+    if (p.cause === 'swap') { const e = L.find(e => e.sys !== e.paper); return `${e.kind === 'pick' ? 'Pick' : 'Delivery'} ${e.doc} moved ${fmt(Math.abs(e.paper))}, but it was typed as ${fmt(Math.abs(e.sys))}. Swapped digits always leave a gap that divides by 9: ${g} ÷ 9 = ${g / 9}.`; }
+    if (p.cause === 'cases') { const e = L.find(e => e.sys !== e.paper); return `Delivery ${e.doc} was ${e.cases} cases of ${p.size} = ${e.paper} units, but it was typed as ${e.cases}. ${e.paper} − ${e.cases} = ${g}.`; }
+    return `Every entry matches the paperwork. This bin is ${p.gap < 0 ? 'short' : 'over'} by ${g} and the bin next door is ${p.gap < 0 ? 'over' : 'short'} by ${g}, so the stock is on the wrong shelf.`;
+  }
+  function vCount() {
+    const { p, st } = cur, h = barTop('Count'), stage = st.done ? 4 : st.dec !== undefined ? 3 : st.count !== undefined ? 2 : 1;
+    if (stage === 1) return `<main>${h}<p style="margin:0">Bin ${p.bin}, <b>${p.item.toLowerCase()}</b>. Each full case holds <b>${p.size}</b>. How many units in total?</p>${rack(p, 1)}<p class="small" style="margin:0">Tap a case to mark it as counted.</p>${disp('Your count')}${pad('.').replace(/<button data-a="pad" data-k="\."[^>]*>\.<\/button>/, '<span></span>')}<button class="btn" data-a="lockC">Lock in my count</button></main>${FOOT}`;
+    const right = st.count === p.count, sums = `<table><tbody><tr><td>${right ? 'Your count' : 'Correct count'}</td><td><b>${fmt(p.count)}</b></td></tr><tr><td>System record</td><td><b>${fmt(p.record)}</b></td></tr><tr><td>Allowed difference (${p.tolPct}% of the record)</td><td><b>± ${fmt(p.allowed)}</b></td></tr></tbody></table>`;
+    const cRes = verdict(right, right ? 'Right count' : `You counted ${fmt(st.count)}`, null, `<p>${p.full} cases × ${p.size} + ${p.loose} loose = <b>${fmt(p.count)}</b></p>`);
+    if (stage === 2) return `<main>${h}${cRes}<p>The system’s number was hidden so it couldn’t sway you. Here it is.</p>${sums}<p class="ask">What is the gap? Count − record</p>${disp('Gap')}${pad('±')}<p class="ask">What do you do?</p><div class="two"><button class="opt" data-a="dec" data-d="accept" aria-pressed="${cur.d === 'accept'}"><span>Accept it</span></button><button class="opt" data-a="dec" data-d="look" aria-pressed="${cur.d === 'look'}"><span>Investigate</span></button></div><button class="btn" data-a="lockG">Lock in</button></main>${FOOT}`;
+    const gOK = st.gap === p.gap, dOK = (st.dec === 'accept') === p.accept;
+    const gRes = verdict(gOK && dOK, gOK && dOK ? 'Right gap, right call' : gOK ? 'Right gap, wrong call' : dOK ? 'Right call, wrong gap' : 'Not quite', null, `<p>${fmt(p.count)} − ${fmt(p.record)} = <b>${signed(p.gap)}</b>. ${p.accept ? `That’s within ± ${fmt(p.allowed)}, so accept it.` : `That’s outside ± ${fmt(p.allowed)}, so investigate.`}</p>`);
+    if (stage === 3) return `<main>${h}${gRes}<p class="ask">The gap is ${signed(p.gap)}. What went wrong?</p>${logTable(p)}${Object.keys(E.CAUSES).filter(k => k !== 'none').map(k => `<button class="opt" data-a="cause" data-c="${k}"><span>${E.CAUSES[k].name}</span></button>`).join('')}</main>${FOOT}`;
+    const cOK = p.accept || st.cause === p.cause;
+    return `<main>${h}${verdict(st.pts === 100 ? true : null, p.accept ? 'Nothing to fix' : cOK ? 'You found the cause' : 'The cause: ' + E.CAUSES[p.cause].name.toLowerCase(), st.pts, `<p>${causeWhy(p)}</p>`)}
+      ${p.accept ? sums : logTable(p)}<table><tbody><tr><td>Count: ${right ? 'right' : `you said ${fmt(st.count)}, it was ${fmt(p.count)}`}</td><td>${right ? 40 : 0} of 40</td></tr><tr><td>Gap and decision: ${gOK && dOK ? 'right' : `gap ${signed(p.gap)}, ${p.accept ? 'accept' : 'investigate'}`}</td><td>${gOK && dOK ? 30 : 0} of 30</td></tr><tr><td>Cause: ${p.accept ? 'given, nothing to find' : cOK ? 'right' : 'missed'}</td><td>${cOK ? 30 : 0} of 30</td></tr></tbody></table>
+      ${p.accept ? '' : `<p class="words">Pattern to remember: ${E.CAUSES[p.cause].look.replace(/^./, c => c.toLowerCase())}.</p>`}${nextBtn()}</main>${FOOT}`;
+  }
+  function finishCount() { const { p, st } = cur, a = st.count === p.count, b = st.gap === p.gap && (st.dec === 'accept') === p.accept, c = p.accept || st.cause === p.cause; st.pts = (a ? 40 : 0) + (b ? 30 : 0) + (c ? 30 : 0); st.done = true; st.ok = a; skill('c:' + p.cause, p.accept ? b : c); cur.save(); beep(st.pts === 100); draw(); }
+
+  /* ---- SOLVE ---- */
+  const TK = { '*': '×', '/': '÷', '+': '+', '-': '−', 'SQRT(': '√(' };
+  function vSolve() {
+    const { p, st } = cur, t = E.topic(p.topic), done = st.done, tries = st.tries || (st.tries = []), build = p.style === 'build' && !done, L = 'ABCDEF'[p.cells.length];
+    const nc = p.cells.length + 1, sheet = `<div class="sheet s${nc}" style="--n:${nc === 4 ? 4 : 3}">${p.cells.map(c => build ? `<button class="cell" data-a="tok" data-t="${c.k}"><u>${c.k}</u><small>${c.label}</small><b class="num">${E.show(c.v, c.f)}</b></button>` : `<div class="cell"><u>${c.k}</u><small>${c.label}</small><b class="num">${E.show(c.v, c.f)}</b></div>`).join('')}<div class="cell q"><u>${L}</u><small>${t.name}</small><b class="num">${done ? E.answerText(p).replace(/ .*/, '') : '?'}</b></div></div>`;
+    let h = `<main>${barTop('Solve')}<h2 style="margin-top:0">${t.name}</h2><p class="ask" style="margin-top:4px">${p.ask}</p>${sheet}<p class="words">${t.words}</p>`;
+    if (!done) {
+      if (tries.length) h += verdict(false, p.style === 'build' ? 'Not the right formula yet' : 'Not quite. One more try', null, `<p>${t.hint}</p>`);
+      if (p.style === 'number') h += disp(p.unit === '$' ? 'Answer, in $' : p.unit === '%' ? 'Answer, in %' : 'Answer') + pad(p.topic === 11 ? '±' : '.') + '<button class="btn" data-a="lockS">Lock in</button>';
+      if (p.style === 'build') h += `<div class="disp"><span>${L} =</span><b id="fx" aria-live="polite"${fx() ? '' : ' class="hint"'}>${fx() || 'Tap boxes and signs'}</b></div><div class="ops">${['+', '-', '*', '/', ...p.keys].map(k => `<button data-a="tok" data-t="${k}">${TK[k] || k}</button>`).join('')}</div><div class="two"><button class="btn alt" data-a="undo">Undo</button><button class="btn" data-a="lockB">Check</button></div>`;
+      if (p.style === 'decide') h += p.options.map((o, i) => tries.includes(i) ? `<button class="opt no" disabled><span>${o}</span><em>✗ No</em></button>` : `<button class="opt" data-a="pick" data-i="${i}"><span>${o}</span></button>`).join('');
+      return h + '</main>' + FOOT;
+    }
+    if (p.style === 'decide') h += p.options.map((o, i) => `<button class="opt ${i === p.right ? 'ok' : tries.includes(i) ? 'no' : ''}" disabled><span>${o}</span>${i === p.right ? '<em>✓ Right</em>' : tries.includes(i) ? '<em>✗ Your pick</em>' : ''}</button>`).join('');
+    const line = p.cells.length > 0 ? E.withNumbers(p.f, p.cells) : '';
+    return h + verdict(st.pts === 100 ? true : st.pts ? null : false, st.pts === 100 ? 'Right on the first try' : st.pts ? 'Right on the second try' : 'Here’s how it works', st.pts, `<p class="num">${line} = <b>${E.answerText(p)}</b></p><p>In Excel, with the numbers in row 2: <code>${E.excel(p.f)}</code>${p.unit === '%' ? ', shown as a percent' : ''}</p>${p.topic === 14 ? '<p class="small">This rule is for weeks after the schedule is frozen. Inside the frozen period, only customer orders count.</p>' : ''}`) + `<p class="small">Read more: Chapman et al. (2023), ${pg(t)}.</p>${nextBtn()}</main>${FOOT}`;
+  }
+  const fx = () => (cur.b || []).map(k => TK[k] || k).join(' ');
+  function answerSolve(ok, mark) { const { st, p } = cur; st.tries.push(mark); if (ok || st.tries.length >= 2) { st.done = true; st.pts = ok ? (st.tries.length === 1 ? 100 : 60) : 0; skill('s:' + p.topic, st.pts === 100); } inp = ''; cur.b = []; cur.save(); beep(ok); draw(); }
+
+  /* ---- RESULT ---- */
+  const shareText = k => { const d = S.days[k], n = E.dayNumber(k), s = E.streak(playedSet(), k); return `Bin There, Count That #${n}\n📈 ${d.f.pts}  📦 ${d.c.pts}  🧮 ${d.s.pts}\n${dayPoints(d)}/300 · ${s}-day streak`; };
+  function vResult() {
+    const d = S.days[today]; if (!dayDone(d)) return vToday();
+    const p = puzzleDay(today), pts = dayPoints(d), t = E.topic(p.solve.topic), low = [[d.c.pts, 'c'], [d.s.pts, 's'], [d.f.pts, 'f']].sort((a, b) => a[0] - b[0])[0][1];
+    const learn = low === 'f' ? (p.forecast.kind === 'noise' ? 'A clue that gives no reason to buy more or less isn’t worth reacting to.' : 'When a clue gives a strong reason, small nudges aren’t enough. Move the forecast by 15% or more.') : low === 'c' ? (p.count.accept ? 'A tiny gap inside the allowed difference is normal. Accept it and move on.' : `${E.CAUSES[p.count.cause].name}: ${E.CAUSES[p.count.cause].look.replace(/^./, c => c.toLowerCase())}.`) : `${t.name} = ${t.words.replace(/^./, c => c.toLowerCase())}.`;
+    return `<main>${head('Day ' + p.number + ' is done', 'today')}<div style="display:flex;align-items:flex-end;gap:14px;background:var(--yel);color:var(--yink);padding:14px 16px 0;border-radius:6px"><div style="flex:1;padding-bottom:14px"><span class="big" style="font-size:84px;line-height:.85">${pts}</span><br><b>out of 300 points</b><br>${E.streak(playedSet(), today)}-day streak</div>${bot(pts >= 200 ? 'win' : 'ok', '').replace('<svg', '<svg width="116"')}</div>
+      <table><tbody>${[['Forecast', d.f.pts, 'forecast'], ['Count', d.c.pts, 'count'], ['Solve: ' + t.name.toLowerCase(), d.s.pts, 'solve']].map(r => `<tr><td>${r[0]}</td><td style="width:34%"><div class="bar"><i style="width:${r[1]}%"></i></div></td><td style="width:44px"><b>${r[1]}</b></td></tr>`).join('')}</tbody></table>
+      <h2>One thing to keep</h2><p>${learn}</p><button class="btn" data-a="share">Share my score</button><button class="btn alt" data-a="go" data-v="practice">Keep practising</button><p class="small">New puzzles arrive at midnight.</p></main>${FOOT}`;
+  }
+
+  /* ---- PRACTICE ---- */
+  const skillName = k => k[0] === 's' ? E.topic(+k.slice(2)).name : 'Count: ' + E.CAUSES[k.slice(2)].name.replace(/^./, c => c.toLowerCase());
+  function vPractice() {
+    const weak = Object.keys(S.skill).filter(k => S.skill[k].weak);
+    return `<main>${head('Practice')}<p>Play as many rounds as you like. They don’t change your daily score.</p><div class="rackbay" style="border-radius:4px 4px 0 0">${['forecast', 'count', 'solve'].map((n, i) => `<button class="bay" data-a="prac" data-w="${n}">${BAYS[i]}<b>${n[0].toUpperCase() + n.slice(1)}</b></button>`).join('')}</div>
+      <h2>My weak spots</h2>${weak.length ? `<p>Get one right on the first try twice in a row and it leaves this list.</p><ul class="list">${weak.map(k => `<li><button data-a="prac" data-w="${k}"><span>${skillName(k)}</span><span class="tag" style="flex:none">Practise</span></button></li>`).join('')}</ul>` : '<p>None right now. Topics you miss will show up here.</p>'}
+      <h2>Pick a topic</h2><ul class="list">${E.ORDER.map(id => { const t = E.topic(id), o = S.skill['s:' + id]; return `<li><button data-a="prac" data-w="s:${id}">${pic(t.icon)}<span>${t.name}</span><small class="small">${o ? (o.clean ? '✓ ' : '') + o.ok + ' of ' + o.n : 'New'}</small></button></li>`; }).join('')}</ul>
+      <h2>Pick a counting problem</h2><ul class="list">${Object.keys(E.CAUSES).map(k => `<li><button data-a="prac" data-w="c:${k}"><span>${E.CAUSES[k].name}</span></button></li>`).join('')}</ul></main>${FOOT}`;
+  }
+
+  /* ---- FORMULA SHEET ---- */
+  function vFormulas() {
+    return `<main>${head('Formula sheet')}<p>All 20 topics, easiest inventory ones first. Tap one for a worked example.</p>${E.ORDER.map(id => { const t = E.topic(id), p = E.solveFrom(t, t.ex, 'number'); return `<details><summary>${pic(t.icon)}<span>${t.name}</span></summary><p class="words" style="margin-top:0">${t.words}</p><table><tbody>${p.cells.map(c => `<tr><td><b>${c.k}</b>&ensp;${c.label}</td><td>${E.show(c.v, c.f)}</td></tr>`).join('')}<tr class="tot"><td>${E.withNumbers(p.f, p.cells)}</td><td>${E.answerText(p)}</td></tr></tbody></table><p>Excel: <code>${E.excel(p.f)}</code></p><p class="small">Chapman et al. (2023), ${pg(t)}. The example numbers are new.</p><button class="btn alt" data-a="prac" data-w="s:${id}" style="margin-bottom:14px">Practise this</button></details>`; }).join('')}
+      <h2>Count: what the gap is telling you</h2><table><tbody>${Object.values(E.CAUSES).map(c => `<tr><td style="width:46%"><b>${c.name}</b></td><td style="text-align:left">${c.look}</td></tr>`).join('')}</tbody></table>
+      <p class="small">Chapman, S. N., Gatewood, A. K., Arnold, J. R. T., &amp; Clive, L. M. (2023). <i>Introduction to materials management</i> (9th ed.). Pearson. No textbook content is copied here. The swapped-digits and cases-as-units patterns are extra practice, not from the book.</p></main>${FOOT}`;
+  }
+
+  /* ---- STATS ---- */
+  function vStats() {
+    const D = Object.values(S.days).filter(d => d.f), done = D.filter(dayDone), avg = (a, f) => a.length ? Math.round(a.reduce((s, x) => s + f(x), 0) / a.length * 10) / 10 : null;
+    const c = Object.values(S.days).filter(d => d.c && d.c.done), s = Object.values(S.days).filter(d => d.s && d.s.done), clean = E.TOPICS.filter(t => (S.skill['s:' + t.id] || {}).clean);
+    const hi = D.filter(d => d.f.bias > 0).length, lo = D.filter(d => d.f.bias < 0).length, lean = D.length < 5 ? 'Shows after 5 days' : hi > lo * 1.5 ? `High (${hi} of ${D.length} days)` : lo > hi * 1.5 ? `Low (${lo} of ${D.length} days)` : 'Neither. Nicely balanced';
+    const row = (n, v) => `<tr><td>${n}</td><td style="width:32%"><div class="bar"><i style="width:${v || 0}%"></i></div></td><td style="width:44px"><b>${v === null ? '–' : v}</b></td></tr>`;
+    return `<main>${head('My stats', '', `<button class="icon" data-a="go" data-v="options" aria-label="Settings">${I.gear}</button>`)}<div class="facts" style="margin-top:0"><div><span class="big">${done.length}</span><span>days played</span></div><div><span class="big">${E.streak(playedSet(), today)}</span><span>day streak</span></div><div><span class="big">${done.length ? Math.round(avg(done, dayPoints)) : '–'}</span><span>average day</span></div></div>
+      ${D.length ? '' : '<p>Play your first day and your numbers will show up here.</p>'}<h2>Average points per puzzle</h2><table><tbody>${row('Forecast', avg(D, d => d.f.pts))}${row('Count', avg(c, d => d.c.pts))}${row('Solve', avg(s, d => d.s.pts))}</tbody></table>
+      <h2>Habits</h2><table><tbody><tr><td>Average forecast error</td><td><b>${D.length ? avg(D, d => d.f.pct) + '%' : '–'}</b></td></tr><tr><td>Do you guess high or low?</td><td><b style="white-space:normal">${lean}</b></td></tr><tr><td>Against the Bot</td><td><b style="white-space:normal">${D.filter(d => d.f.vs === 'win').length} won, ${D.filter(d => d.f.vs === 'tie').length} tied, ${D.filter(d => d.f.vs === 'loss').length} lost</b></td></tr><tr><td>Exact counts</td><td><b>${c.length ? c.filter(d => d.c.ok).length + ' of ' + c.length : '–'}</b></td></tr></tbody></table>
+      <h2>${clean.length} of 20 topics solved without a hint</h2><div class="dots" role="img" aria-label="${clean.length} of 20 topics solved without a hint">${E.ORDER.map(id => `<i class="${clean.some(t => t.id === id) ? 'on' : ''}">${clean.some(t => t.id === id) ? '✓' : id}</i>`).join('')}</div>${cpimStats()}</main>${FOOT}`;
+  }
+
+  /* ---- SETTINGS ---- */
+  let taps = 0, armed = false;
+  function vOptions() {
+    const seg = (k, o) => `<div class="seg" role="group">${o.map(([v, n]) => `<button data-a="set" data-k="${k}" data-v="${v}" aria-pressed="${String(S.set[k]) === v}">${n}</button>`).join('')}</div>`, oo = [['false', 'Off'], ['true', 'On']];
+    return `<main>${head('Settings', 'today')}<div class="set"><span>Colours</span>${seg('theme', [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']])}</div><div class="set"><span>Sound</span>${seg('sound', oo)}</div><div class="set"><span>Less motion</span>${seg('still', oo)}</div>
+      <h2>Your stats</h2><p>They stay on this phone, in this browser. Clearing your browser data erases them.</p><button class="btn alt" data-a="export">Copy my stats</button>${framed ? '' : '<button class="btn alt" data-a="exportFile">Download my stats</button>'}<button class="btn alt" data-a="reset">${armed ? 'Tap again to erase everything' : 'Reset my stats'}</button>
+      <h2>More from Mark</h2><ul>${LINKS.map(l => `<li><a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a></li>`).join('')}</ul>
+      <p class="small">No ads, accounts or tracking.</p><button class="small" data-a="ver" style="border:0;background:none;padding:12px 0">Version 1.0, puzzle set ${E.GEN_VERSION}</button></main>${FOOT}`;
+  }
+
+  /* ---- CPIM MODE ---- */
+  const LETTER = 'ABCD', NOTE = '<footer>Independent study tool. Not affiliated with or endorsed by ASCM. All people, products and numbers are made up.</footer>', SECS = 84;
+  const okSet = () => new Set([...APPROVED, ...S.approvals]);
+  const publicCases = () => { const o = okSet(); return CPIM.CASES.filter(c => CPIM.isPublic(c, o)); };
+  const caseURL = n => (/github\.io$/.test(location.hostname) ? location.origin + location.pathname : SITE_URL) + '?case=' + n;
+  const tableHTML = t => t ? `<table><thead><tr>${t[0].map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${t.slice(1).map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '';
+  function logCP(x, ok) { const o = S.cpim[x.area] || (S.cpim[x.area] = { n: 0, ok: 0 }); o.n++; if (ok) o.ok++; save(); }
+  function cpimStats() { const a = CPIM.AREAS.filter(k => S.cpim[k]); return a.length ? `<h2>CPIM accuracy by exam area</h2><table><tbody>${a.map(k => { const o = S.cpim[k], v = Math.round(o.ok / o.n * 100); return `<tr><td>${k}</td><td style="width:28%"><div class="bar"><i style="width:${v}%"></i></div></td><td style="width:84px"><b>${o.ok} of ${o.n}</b></td></tr>`; }).join('')}</tbody></table><p class="small">This shows practice accuracy only. It can’t predict an exam result.</p>` : ''; }
+  function vCpim() {
+    const P = publicCases(), pool = P.length * 3, h = `<main>${head('CPIM mode')}<p>Short workplace stories with three linked questions each. The score here is separate from the daily game.</p>`;
+    if (!P.length) return h + `<div class="say">${bot()}<p>The first ${CPIM.CASES.length} cases are written and being checked against their sources. They’ll open here once every answer is confirmed.</p></div>${cpimStats()}</main>${NOTE}`;
+    const c = P[E.mod(E.dayNumber(today), P.length)];
+    return h + `<button class="btn" data-a="go" data-v="case-${c.n}">Case of the day: ${c.title}</button><button class="btn alt" data-a="exam">Exam pace: ${Math.min(10, pool)} questions</button><div class="set"><span>Timer, ${SECS} seconds a question</span><div class="seg" role="group"><button data-a="timer" data-v="0" aria-pressed="${!S.set.timer}">Off</button><button data-a="timer" data-v="1" aria-pressed="${!!S.set.timer}">On</button></div></div>
+      ${CPIM.AREAS.map(a => { const L = P.filter(c => c.area === a); return L.length ? `<h2>${a}</h2><ul class="list">${L.map(c => `<li><button data-a="go" data-v="case-${c.n}"><span>${c.title}</span><small class="small">Case ${c.n}</small></button></li>`).join('')}</ul>` : ''; }).join('')}${cpimStats()}</main>${NOTE}`;
+  }
+  function openCase(n, draft) { const c = CPIM.CASES[n - 1]; cp = { kind: 'case', c: c && (draft || CPIM.isPublic(c, okSet())) ? c : { n, missing: true }, draft, i: 0, a: [] }; }
+  const qHTML = (c, x, given, reveal) => `<p class="story">${c.story}</p>${tableHTML(c.table)}<p class="ask">${x.ask}</p>${x.choices.map((o, i) => `<button class="opt ${reveal ? (i === x.right ? 'ok' : i === given ? 'no' : '') : ''}" ${reveal ? 'disabled' : `data-a="cpick" data-i="${i}"`}><b>${LETTER[i]}</b><span>${o.text}</span>${reveal ? (i === x.right ? '<em>✓ Right</em>' : i === given ? '<em>✗ Yours</em>' : '') : ''}</button>`).join('')}`;
+  const whyHTML = (x, g) => { const ok = g === x.right, L = x.choices.map((o, i) => [o, i]).filter(([o, i]) => i !== x.right && i !== g); return `${verdict(ok, ok ? 'Right' : g === null ? 'No answer' : 'Not this one', null, `<p><b>Why ${LETTER[x.right]}:</b> ${x.why}</p>${ok || g === null ? '' : `<p><b>Why not ${LETTER[g]}:</b> ${x.choices[g].why}</p>`}`)}<details><summary><span>Why the ${ok || g === null ? 'others are' : 'other two are'} wrong</span></summary>${L.map(([o, i]) => `<p><b>${LETTER[i]}:</b> ${o.why}</p>`).join('')}<p class="small">Source: ${x.src}</p></details>`; };
+  function vCase() {
+    const { c, i, a, draft } = cp, back = draft ? 'review' : 'cpim';
+    if (c.missing) return `<main>${head('Case ' + c.n, 'cpim')}<p>This case isn’t open yet. It’s either still being checked or it doesn’t exist.</p><button class="btn" data-a="go" data-v="today">Play today’s puzzles</button></main>${NOTE}`;
+    if (i >= 3) { const r = a.filter((g, j) => g === c.qs[j].right).length; return `<main class="cpim">${head('Case ' + c.n + ' is done', back)}<p><span class="big" style="font-size:64px">${r} of 3</span></p><p>${c.title}, ${c.area.toLowerCase()}.</p><table><tbody>${c.qs.map((x, j) => `<tr><td>${x.ask}</td><td style="white-space:nowrap"><b>${a[j] === x.right ? '✓ Right' : '✗ Missed'}</b></td></tr>`).join('')}</tbody></table>
+      ${draft ? '' : `<button class="btn" data-a="challenge">Copy a challenge link</button>`}<button class="btn alt" data-a="card" data-q="0">Make a LinkedIn image</button><div id="card"></div><button class="btn alt" data-a="go" data-v="${back}">Back</button></main>${NOTE}`; }
+    const x = c.qs[i], g = a[i], rev = g !== undefined;
+    return `<main class="cpim"><div class="top" style="margin-bottom:0"><button class="icon" data-a="go" data-v="${back}" aria-label="Back">${I.back}</button><h1 style="font-size:24px">${c.title}</h1>${draft ? '<span class="tag">Draft</span>' : ''}</div><p class="small" style="margin:2px 0">Case ${c.n} · ${c.area} · Question ${i + 1} of 3</p>${qHTML(c, x, g, rev)}${rev ? whyHTML(x, g) + `<button class="btn" data-a="cnext">${i < 2 ? 'Next question' : 'Finish'}</button>` : ''}</main>${NOTE}`;
+  }
+  function startExam() { const all = publicCases().flatMap(c => c.qs.map(x => ({ c, x }))), r = E.rng('exam' + Date.now()), list = r.shuffle(all).slice(0, 10); cp = { kind: 'exam', list, i: 0, a: [], end: S.set.timer ? Date.now() + list.length * SECS * 1000 : 0 }; go('exam'); }
+  const clock = () => { const s = Math.max(0, Math.ceil((cp.end - Date.now()) / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  function endExam() { while (cp.a.length < cp.list.length) cp.a.push(null); cp.list.forEach((q, j) => logCP(q.x, cp.a[j] === q.x.right)); cp.i = cp.list.length; cp.over = true; }
+  function vExam() {
+    const { list, i, a } = cp;
+    if (cp.over) { const r = list.filter((q, j) => a[j] === q.x.right).length; return `<main class="cpim">${head('Exam pace is done', 'cpim')}<p><span class="big" style="font-size:64px">${r} of ${list.length}</span></p><p class="small">This shows how practice went. It can’t predict an exam result.</p>${list.map((q, j) => `<details><summary><span>${j + 1}. ${q.x.ask}</span><b>${a[j] === q.x.right ? '✓' : '✗'}<span class="sr">${a[j] === q.x.right ? 'Right' : 'Missed'}</span></b></summary>${qHTML(q.c, q.x, a[j], true)}${whyHTML(q.x, a[j]).replace(' data-focus', '')}</details>`).join('')}<button class="btn" data-a="go" data-v="cpim">Back to CPIM mode</button></main>${NOTE}`; }
+    return `<main class="cpim">${head('Question ' + (i + 1) + ' of ' + list.length, 'cpim', cp.end ? `<b class="num" id="clock" role="timer">${clock()}</b>` : '')}${qHTML(list[i].c, list[i].x)}</main>${NOTE}`;
+  }
+  function vReview() {
+    const o = okSet();
+    return `<main>${head('Review questions', 'today')}<p>Check each question against its source, then approve it. A case opens to players only when all three are approved.</p><p>Your ticks open cases <b>on this phone only</b>. To publish them, copy the line below over the <code>const APPROVED</code> line in index.html.</p><p><b id="napp">${o.size} of ${CPIM.CASES.length * 3} approved</b></p><textarea id="appr" readonly aria-label="Approvals to paste">${approvalLine()}</textarea><button class="btn" data-a="copyAppr">Copy approvals</button>
+      ${CPIM.CASES.map(c => `<h2>Case ${c.n}: ${c.title}</h2><p class="small">${c.area} · ${CPIM.isPublic(c, o) ? 'Approved' : 'Draft'}</p><p>${c.story}</p>${tableHTML(c.table)}<button class="btn alt" data-a="draft" data-n="${c.n}">Play this case</button><button class="btn alt" data-a="cardR" data-n="${c.n}">Make a LinkedIn image</button><div id="card${c.n}"></div>${c.qs.map(x => `<details><summary><span>${x.ask}</span><span class="tag" style="flex:none" id="t-${x.id}">${o.has(x.id) ? 'Approved' : 'Draft'}</span></summary>${x.choices.map((q, i) => `<p><b>${LETTER[i]}. ${q.text}</b><br>${i === x.right ? '✓ Right. ' + x.why : q.why}</p>`).join('')}<p><b>Source:</b> ${x.src}${/ource needed/.test(x.src) ? '. Find one before approving.' : ''}</p><button class="btn alt" data-a="appr" data-id="${x.id}" aria-pressed="${o.has(x.id)}" style="margin-bottom:12px"${APPROVED.includes(x.id) ? ' disabled' : ''}>${o.has(x.id) ? 'Approved. Tap to undo' : 'Approve'}</button></details>`).join('')}`).join('')}</main>${NOTE}`;
+  }
+  const approvalLine = () => 'const APPROVED = ' + JSON.stringify([...okSet()].sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))) + ';';
+  /* The image shows the story, question and choices. The answer is never passed to the drawing code. */
+  async function drawCard(c, qi) {
+    const x = c.qs[qi], safe = { story: c.story, table: c.table, ask: x.ask, choices: x.choices.map(o => o.text), n: c.n };
+    try { await document.fonts.load('700 60px "Barlow Condensed"'); } catch (e) { }
+    const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'), sans = 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif', cond = '"Barlow Condensed","Arial Narrow",sans-serif';
+    const wrap = (t, w) => { const out = []; let l = ''; for (const s of t.split(' ')) { const n = l ? l + ' ' + s : s; if (g.measureText(n).width > w && l) { out.push(l); l = s; } else l = n; } out.push(l); return out; };
+    for (let fs = 40; fs >= 28; fs -= 2) {   // shrink the text a little if a long case needs it
+      g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.fillStyle = '#ffcf24'; g.fillRect(0, 0, W, 196); g.fillStyle = '#16202e'; g.textBaseline = 'alphabetic'; g.font = `700 104px ${cond}`; g.fillText('What would you do?', 64, 136);
+      let y = 196 + fs * 1.75; const para = (t, font, lh, w = W - 128) => { g.font = font; for (const l of wrap(t, w)) { g.fillText(l, 64, y); y += lh; } };
+      para(safe.story, `400 ${fs}px ${sans}`, fs * 1.36);
+      if (safe.table) { y += 4; safe.table.forEach((r, ri) => { g.font = `${ri ? 400 : 700} ${fs - 5}px ${sans}`; r.forEach((v, k) => { g.textAlign = k ? 'right' : 'left'; g.fillText(v, k ? 64 + (k + 1) * (W - 128) / r.length : 64, y); }); g.textAlign = 'left'; g.fillRect(64, y + 12, W - 128, ri ? 1 : 3); y += fs * 1.32; }); }
+      y += 14; para(safe.ask, `700 ${fs + 2}px ${sans}`, fs * 1.36); y -= fs * .5;
+      safe.choices.forEach((t, k) => { g.font = `500 ${fs - 3}px ${sans}`; const L = wrap(t, W - 260), h = L.length * fs * 1.2 + 36; g.strokeStyle = '#1b4fb3'; g.lineWidth = 4; g.strokeRect(64, y, W - 128, h); g.fillStyle = '#1b4fb3'; g.fillRect(64, y, 74, h); g.fillStyle = '#fff'; g.font = `700 ${fs + 6}px ${cond}`; g.textAlign = 'center'; g.fillText(LETTER[k], 101, y + h / 2 + fs * .36); g.textAlign = 'left'; g.fillStyle = '#16202e'; g.font = `500 ${fs - 3}px ${sans}`; L.forEach((l, j) => g.fillText(l, 164, y + 18 + fs * .88 + j * fs * 1.2)); y += h + 14; });
+      if (y < H - 112) break;
+    }
+    g.fillStyle = '#16202e'; g.fillRect(0, H - 100, W, 100); g.fillStyle = '#fff'; g.font = `700 40px ${cond}`; g.fillText('Bin There, Count That · Case ' + safe.n, 64, H - 52); g.font = `400 22px ${sans}`; g.fillText('Independent study tool. Not affiliated with or endorsed by ASCM.', 64, H - 20);
+    return cv.toDataURL('image/png');
+  }
+  async function showCard(c, qi, box) { const url = await drawCard(c, qi); box.innerHTML = `<img class="cardimg" alt="Case ${c.n} as an image, without the answer" src="${url}"><p class="small">Press and hold the image to save it. The answer isn’t shown.${okSet().has(c.qs[qi].id) ? '' : ' <b>This question is still a draft, so check it before you post it.</b>'}</p><div class="seg" role="group" aria-label="Question on the image">${[0, 1, 2].map(j => `<button data-a="cardQ" data-n="${c.n}" data-q="${j}" aria-pressed="${j === qi}">Question ${j + 1}</button>`).join('')}</div>${framed ? '' : `<a class="btn alt" download="case-${c.n}-question-${qi + 1}.png" href="${url}">Download the image</a>`}`; box.scrollIntoView({ block: 'nearest' }); }
+
+  const VIEWS = { today: vToday, forecast: () => { startDaily('forecast'); return PLAY[cur.kind](); }, count: () => { startDaily('count'); return PLAY[cur.kind](); }, solve: () => { startDaily('solve'); return PLAY[cur.kind](); }, round: () => PLAY[cur.kind](), result: vResult, practice: vPractice, formulas: vFormulas, stats: vStats, options: vOptions, cpim: vCpim, case: vCase, exam: vExam, review: vReview };
+  const bindSlide = () => { const s = $('#slide'); if (s) s.addEventListener('input', () => setG(+s.value)); };
+  const AFTER = { forecast: bindSlide, round: bindSlide, exam() { if (cp.end && !cp.over) { clearInterval(tick); tick = setInterval(() => { if (view !== 'exam' || cp.over) return clearInterval(tick); if (Date.now() >= cp.end) { clearInterval(tick); endExam(); draw(true); } else $('#clock').textContent = clock(); }, 500); } } };
+
+  /* ---- buttons ---- */
+  const A = {
+    go: b => { if (b.dataset.v === 'today') today = E.dateKey(new Date()); go(b.dataset.v); },
+    pad: b => press(b.dataset.k), nudge: b => setG(cur.g + +b.dataset.n),
+    lockF() { const { p, st } = cur; if (st.g !== undefined) return; st.g = cur.g; const r = E.scoreForecast(p, st.g); Object.assign(st, { pts: r.points, vs: r.vs, pct: Math.round(r.pct * 10) / 10, bias: r.bias }); cur.save(); beep(r.vs !== 'loss'); draw(); },
+    mark(b) { const m = cur.marks || (cur.marks = {}), i = b.dataset.i; m[i] = !m[i]; b.setAttribute('aria-pressed', m[i]); },
+    lockC() { const v = typed(); if (Number.isNaN(v) || cur.st.count !== undefined) return; cur.st.count = v; inp = ''; cur.save(); beep(v === cur.p.count); draw(); },
+    dec(b) { cur.d = b.dataset.d; document.querySelectorAll('[data-a=dec]').forEach(x => x.setAttribute('aria-pressed', x === b)); },
+    lockG() { const v = typed(); if (Number.isNaN(v)) return; if (!cur.d) return toast('Choose accept or investigate'); const { st, p } = cur; st.gap = v; st.dec = cur.d; inp = ''; if (p.accept) return finishCount(); cur.save(); beep(v === p.gap && st.dec === 'look'); draw(); },
+    cause(b) { if (cur.st.done) return; cur.st.cause = b.dataset.c; finishCount(); },
+    tok(b) { (cur.b || (cur.b = [])).push(b.dataset.t); if (cur.b.length > 24) cur.b.pop(); $('#fx').textContent = fx(); $('#fx').className = ''; },
+    undo() { (cur.b || []).pop(); $('#fx').textContent = fx() || 'Tap boxes and signs'; $('#fx').className = fx() ? '' : 'hint'; },
+    lockB() { const T = E.tokens((cur.b || []).join('')), v = E.evaluate(T, cur.p.vals); if (Number.isNaN(v)) return toast('That formula isn’t finished yet'); answerSolve(E.sameFormula(T, cur.p.f, cur.p.vals), fx()); },
+    lockS() { const v = typed(); if (Number.isNaN(v)) return; answerSolve(Math.abs(v - cur.p.answer) < .0051, v); },
+    pick: b => answerSolve(+b.dataset.i === cur.p.right, +b.dataset.i),
+    prac: b => startPractice(b.dataset.w), again: () => { const w = cur.what; cur = null; startPractice(w); },
+    async share() { const t = shareText(today); if (navigator.share && !framed) { try { await navigator.share({ text: t }); return; } catch (e) { if (e.name === 'AbortError') return; } } copy(t, 'Score copied. Paste it anywhere.'); },
+    set(b) { const { k, v } = b.dataset; S.set[k] = v === 'true' ? true : v === 'false' ? false : v; save(); applySettings(); draw(); beep(true); },
+    timer(b) { S.set.timer = b.dataset.v === '1'; save(); draw(); },
+    export: () => copy(JSON.stringify(S), 'Stats copied'),
+    exportFile() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' })); a.download = 'bin-there-stats.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); },
+    reset() { if (!armed) { armed = true; setTimeout(() => { armed = false; if (view === 'options') draw(); }, 5000); return draw(); } armed = false; const keep = S.approvals; S = blank(); S.approvals = keep; cur = null; save(); applySettings(); draw(); toast('Stats erased'); },
+    ver() { if (++taps >= 5) { taps = 0; go('review'); } },
+    cpick(b) { const g = +b.dataset.i; if (cp.kind === 'exam') { cp.a.push(g); cp.i++; if (cp.i >= cp.list.length) endExam(); draw(true); return; } if (cp.a[cp.i] !== undefined) return; cp.a[cp.i] = g; const x = cp.c.qs[cp.i]; if (!cp.draft) logCP(x, g === x.right); beep(g === x.right); draw(); },
+    cnext() { cp.i++; draw(true); }, exam: startExam,
+    challenge: () => { const u = caseURL(cp.c.n); copy(u, 'Link copied').then(ok => { if (!ok) $('#card').innerHTML = `<p><code>${esc(u)}</code></p>`; }); },
+    card: b => showCard(cp.c, 0, $('#card')), cardR: b => showCard(CPIM.CASES[b.dataset.n - 1], 0, $('#card' + b.dataset.n)), cardQ: b => showCard(CPIM.CASES[b.dataset.n - 1], +b.dataset.q, b.closest('[id^=card]')),
+    draft(b) { openCase(+b.dataset.n, true); go('case-' + b.dataset.n); },
+    appr(b) { const id = b.dataset.id, i = S.approvals.indexOf(id); i < 0 ? S.approvals.push(id) : S.approvals.splice(i, 1); save(); const on = i < 0; b.textContent = on ? 'Approved. Tap to undo' : 'Approve'; b.setAttribute('aria-pressed', on); $('#t-' + id).textContent = on ? 'Approved' : 'Draft'; $('#appr').value = approvalLine(); $('#napp').textContent = okSet().size + ' of ' + CPIM.CASES.length * 3 + ' approved'; },
+    copyAppr: () => copy(approvalLine(), 'Approvals copied'),
+  };
+  document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) A[b.dataset.a](b); });
+  document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || !$('#disp')) return; if (/^\d$/.test(e.key)) press(e.key); else if (e.key === '.' && $('[data-k="."]')) press('.'); else if (e.key === '-' && $('[data-k="±"]')) press('±'); else if (e.key === 'Backspace') press('⌫'); else if (e.key === 'Enter' && !(document.activeElement && document.activeElement.matches('button,a,summary'))) { const b = $('[data-a=lockC],[data-a=lockG],[data-a=lockS]'); if (b) b.click(); } });
+  addEventListener('hashchange', () => { if (cp && cp.draft && !/^#(case-|review)/.test(location.hash)) cp = null; if (cp && cp.kind === 'case' && !/^#case-/.test(location.hash)) cp = null; route(); });
+  document.addEventListener('visibilitychange', () => { const n = E.dateKey(new Date()); if (!document.hidden && n !== today && ['today', 'result', 'stats'].includes(view)) { today = n; draw(); } });
+
+  applySettings();
+  const q = new URLSearchParams(location.search), qc = q.get('case');
+  if (!location.hash) { if (/^\d{1,3}$/.test(qc || '')) history.replaceState(null, '', location.pathname + location.search + '#case-' + +qc); else if (q.get('review') === '1') history.replaceState(null, '', location.pathname + location.search + '#review'); }
+  route(); ready = true;
+}
+</script>
+</body>
+</html>
