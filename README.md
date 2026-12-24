@@ -1,6 +1,6 @@
 # Bin There, Count That
 
-A free daily warehouse workout for your phone. Three short puzzles a day, no ads, no accounts, no tracking. Set in a walnut, brass and leather workshop with a 3D robot and a 3D rack you can turn.
+A free daily warehouse workout for your phone. Three short puzzles a day, no ads, no sign-up, no tracking. Set in a walnut, brass and leather workshop with a 3D robot and a 3D rack you can turn.
 
 **Play:** https://markfourman.github.io/bin-there-count-that/ (works once the steps under "Publish it" are done)
 
@@ -26,25 +26,33 @@ It also has unlimited practice, a weak-spots list, a formula sheet and personal 
 ## Publish it on GitHub Pages
 
 1. On GitHub, tap **+**, then **New repository**. Name it `bin-there-count-that` and make it **Public**.
-2. Choose **Add file**, then **Upload files**. Add `index.html` and `README.md`, then **Commit changes**.
+2. Choose **Add file**, then **Upload files**. Add `index.html`, `README.md` and `preview.png`, then **Commit changes**.
 3. Open **Settings**, then **Pages**.
 4. Under **Branch**, choose `main` and `/ (root)`, then **Save**.
 5. Wait a few minutes, then open the Play link above.
 
-If you use another repository name, change `SITE_URL` near the top of the app code in `index.html`, and the Play link here.
 
-## Open the CPIM cases to players
+## CPIM cases
 
-The first 10 cases (30 questions) are drafts. Players can't see them in the app until they're approved.
+CPIM mode has 14 workplace stories (42 questions) covering all nine exam areas listed in the game. Most questions link to a free page that explains the idea behind them. The stories and numbers are original.
 
-1. Open the app with `?review=1` at the end of the address. You can also tap the version number in Settings five times.
-2. Check each question against its source. Nine questions still need a source for all or part of the answer, and they say so.
-3. Tap **Approve**. A case opens when all three of its questions are approved. At this point it's open on your device only.
-4. Tap **Copy approvals**. In `index.html`, find the line that starts with `const APPROVED` and replace it with what you copied. Commit the change.
+To hide a case, remove its three question IDs from `const APPROVED` in `index.html`. Open the app with `?review=1` to read every question and answer in one place. A link such as `?case=3` opens one case.
 
-Draft questions are hidden in the app, but anyone who reads the code in this public repository can find them.
+## Leaderboard setup
 
-A link such as `?case=3` opens one approved case, so you can challenge a friend.
+This copy is already connected to the project `bin-there-a3b8f`. If you copy this game, use your own project:
+
+1. In the [Firebase console](https://console.firebase.google.com), create a project. Google Analytics isn't needed.
+2. **Authentication > Sign-in method:** turn on **Anonymous**.
+3. **Firestore Database:** create a database. Choose Standard edition, name `(default)`, location `northamerica-northeast2` (Toronto) and production mode.
+4. **Firestore > Rules:** replace everything with `firestore.rules`, then **Publish**.
+5. **Project settings > Your apps:** add a **Web** app. In `index.html`, find `const FIREBASE` and paste in the `projectId` and `apiKey`.
+
+Both values are meant to be public. The rules limit each player to one possible score a day and their own entries. There is no server checking the answers, so a determined cheater could still post a fake score.
+
+Players choose to join. The leaderboard stores a hidden ID, a nickname from a fixed word list, an optional team code, daily scores and the time. Players can delete their scores from the Ranks page.
+
+A link such as `?team=DOCK7#board` opens the join page with the team code filled in.
 
 ## Good to know
 
@@ -54,6 +62,27 @@ A link such as `?case=3` opens one approved case, so you can challenge a friend.
 - The day changes at midnight on your own phone.
 - The puzzles come from the date and `GEN_VERSION`. Changing how puzzles are made would change past days too, so follow the note at the top of the puzzle engine first.
 - All products and numbers are made up. The clue sizes, tolerances and log entries are game design, not real company figures.
+
+## What changed in version 2.6
+
+- Removed all share buttons. Scores are shared only through the leaderboard in the game.
+
+## What changed in version 2.5
+
+- CPIM mode is open: 14 cases, with links to free sources.
+- Much less scrolling on phones. The daily puzzles are sized to fit one screen on most phones.
+
+## What changed in version 2.4
+
+- Textbook page numbers were removed from the game because they haven't been checked against the book.
+
+## What changed in version 2.3
+
+- Optional daily leaderboard with team boards. It runs on a free Firebase project (see below).
+
+## What changed in version 2.2
+
+- Links shared on LinkedIn and elsewhere now show a picture and description. `preview.png` must sit beside `index.html`.
 
 ## What changed in version 2.1
 
@@ -76,7 +105,7 @@ Saved stats from version 1.0 carry over.
 
 Chapman, S. N., Gatewood, A. K., Arnold, J. R. T., & Clive, L. M. (2023). *Introduction to materials management* (9th ed.). Pearson.
 
-No textbook content is included in this project. Page numbers in the app only point to where a topic is covered.
+No textbook content is included in this project.
 
 CPIM mode is an independent study tool. It is not affiliated with or endorsed by ASCM.
 
