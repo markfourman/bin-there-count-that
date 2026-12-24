@@ -15,7 +15,7 @@
 :root{--brass:linear-gradient(100deg,rgba(255,255,255,0) 28%,rgba(255,250,225,.5) 40%,rgba(255,255,255,0) 54%),linear-gradient(180deg,#f9e29c,#e3b655 46%,#c9953a 54%,#e6bd62);--brassedge:#6d4614;--steel:linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.75) 42%,rgba(255,255,255,0) 58%),linear-gradient(180deg,#fdfdfb,#d5d8d9 45%,#bcc0c2 70%,#dfe1e1);--iron:linear-gradient(180deg,#5b5e62,#33363a 55%,#24272a);--cognac:#6f3719;--thread:#e8cf9f;--on:#2a1605;--drop:0 10px 22px rgba(20,8,0,.38)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
-body{margin:0;background:var(--bg) var(--wood,none) 50% 0/480px;color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(74px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+body{display:flow-root;margin:0;background:var(--bg) var(--wood,none) 50% 0/480px;color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(74px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
 body.play{padding-bottom:env(safe-area-inset-bottom)}
 h1,h2,h3,.big,.bay b,nav{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
 h1{font-size:34px}h2{font-size:25px;margin-top:26px}h3{font-size:20px}
@@ -124,6 +124,33 @@ footer{width:fit-content;max-width:calc(100% - 16px);margin:12px auto 14px;paddi
 .still *,.still{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .d3{display:none}.shelf.on3d+p .d3{display:inline}
+/* ===== WIDE SCREENS ===== menu on the left, content side by side. Below 860px everything stacks as on a phone. */
+@media(min-width:860px){
+body,body.play{padding-bottom:0;padding-left:calc(96px + env(safe-area-inset-left))}
+nav,body.play nav{display:flex;inset:0 auto 0 0;width:calc(96px + env(safe-area-inset-left));flex-direction:column;justify-content:center;gap:8px;padding:0 0 0 env(safe-area-inset-left);border-top:0;border-right:2px solid #c08d3c;box-shadow:6px 0 18px rgba(20,8,0,.4)}
+nav::before{inset:0 4px 0 auto;border-top:0;border-right:2px dashed var(--thread)}
+nav button{flex:none;max-width:none;width:76px;margin:0 auto 0 6px;min-height:70px}nav button[aria-current]{margin:0 auto 0 6px;min-height:70px}
+main{max-width:1240px;margin-top:14px;padding:24px 28px 26px}
+main>p{max-width:75ch}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 36px;align-items:start}
+.cols>div>:first-child{margin-top:0}.cols .btn{max-width:none}
+.v-today #app{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);min-height:100vh;grid-template-rows:auto 1fr auto}
+.v-today .hero,.v-today footer,.v-today .warn{grid-column:1/-1}.v-today .warn{grid-row:auto}
+.hero{height:clamp(230px,40vh,460px)}.hero>div{max-width:1240px;padding-inline:28px}
+.cab{display:grid;align-items:center;padding:16px 20px;border-right:4px solid #241006}.cab .rackbay{width:100%;max-width:900px;gap:14px}
+.bay img{height:clamp(90px,19vh,190px);object-fit:contain}.bay b{font-size:21px}.bay i{font-size:15px}
+.v-today main{align-self:center;width:calc(100% - 32px);margin:14px 16px;padding:20px 24px}.v-today main .btn:first-child{margin-top:0}
+.v-today h2{margin-top:14px}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.sheets{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;align-items:start}
+.shelf.sized{max-width:min(620px,calc((100vh - 210px)*var(--ar,1)))}
+.shelf:not(.sized){max-width:560px}
+.pad button{min-height:54px}
+}
+@media(min-width:1300px){.v-practice .list{grid-template-columns:repeat(3,1fr)}.sheets{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:860px) and (max-width:1150px){.hero h1{font-size:46px}.v-today .facts .big{font-size:30px}.v-today .facts span{font-size:13px}}
+@media(min-width:860px){.facts+.cols,.top+.facts{margin-top:18px}}
+@media(min-width:1600px) and (min-height:760px){body:not(.v-today) main{zoom:1.2;max-width:1400px}.shelf.sized{max-width:min(620px,calc((100vh/1.2 - 210px)*var(--ar,1)))}.v-today main{zoom:1.1}}
 </style>
 </head>
 <body>
@@ -834,7 +861,7 @@ const Shop = (() => {
   function hero(box) { if (!box) return; drag(box, .32, () => { hop = 1; kick(); }); run(() => { if (box.isConnected) show(box, heroScene); }); }
   function rack(box, p, marks) {
     if (!box) return; drag(box, .3);
-    run(() => { if (!box.isConnected) return; const n = p.rows.length + 1; box.style.aspectRatio = `${5.5 + .84}/${n * 1.12 + .62}`; box.classList.add('sized'); const J = show(box, () => rackScene(p)); if (!J) return box.classList.remove('sized'); for (const h of J.hit) { h.el = box.querySelector(`[data-i="${h.i}"]`); mark(h.i, !!marks[h.i], true); } place(J); kick(); });
+    run(() => { if (!box.isConnected) return; const n = p.rows.length + 1; box.style.aspectRatio = `${5.5 + .84}/${n * 1.12 + .62}`; box.style.setProperty('--ar', (5.5 + .84) / (n * 1.12 + .62)); box.classList.add('sized'); const J = show(box, () => rackScene(p)); if (!J) return box.classList.remove('sized'); for (const h of J.hit) { h.el = box.querySelector(`[data-i="${h.i}"]`); mark(h.i, !!marks[h.i], true); } place(J); kick(); });
   }
   function mark(i, on) { if (!job || !job.hit) return; const h = job.hit.find(h => h.i === String(i)); if (!h) return; h.on = on; if (h.tag) { h.tag.visible = on; } else h.o.userData.f.material = plate(job.p.size, on); kick(); }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { last = performance.now(); kick(); } });
@@ -901,7 +928,7 @@ const Shop = (() => {
     view = v; draw(true);
   }
   function draw(moved) {
-    Shop.leave(); document.body.classList.toggle('play', ['forecast', 'count', 'solve', 'round', 'case', 'exam'].includes(view));
+    Shop.leave(); document.body.className = 'v-' + view; document.body.classList.toggle('still', S.set.still); document.body.classList.toggle('play', ['forecast', 'count', 'solve', 'round', 'case', 'exam'].includes(view));
     app.innerHTML = (canSave ? '' : '<p class="warn">Saving is blocked in this browser. You can still play, but your scores won’t be kept.</p>') + VIEWS[view]();
     $('nav').innerHTML = TABS.map(([k, n]) => `<button data-a="go" data-v="${k}"${k === view ? ' aria-current="page"' : ''}>${I[k]}${n}</button>`).join('');
     if (AFTER[view]) AFTER[view]();
@@ -909,6 +936,7 @@ const Shop = (() => {
   }
   let ready = false;
   const head = (t, back, extra = '') => `<div class="top">${back ? `<button class="icon" data-a="go" data-v="${back}" aria-label="Back">${I.back}</button>` : ''}<h1>${t}</h1>${extra}</div>`;
+  const C1 = '<div class="cols"><div>', C2 = '</div><div>', C3 = '</div></div>';   // two columns on wide screens, stacked on phones
   const FOOT = '<footer>All products and numbers are made up.</footer>';
   const verdict = (ok, title, pts, body) => `<div class="res pop ${ok === true ? 'ok' : ok === false ? 'no' : ''}" role="status"><h3 data-focus>${title}${pts === null ? '' : `<span>${pts} points</span>`}</h3>${body}</div>`;
 
@@ -959,15 +987,15 @@ const Shop = (() => {
   const vsBot = (g, b) => g === b ? 'Same as the Bot' : (g > b ? '+' : '−') + Math.round(Math.abs(g - b) / b * 100) + '% from the Bot';
   function vForecast() {
     const { p, st } = cur, done = st.g !== undefined, g = done ? st.g : cur.g || (cur.g = p.bot), m = E.METHODS[p.method];
-    const h = barTop('Forecast') + `<p style="margin-top:0">How many <b>${p.product.toLowerCase()}</b> (${p.unit}) will sell in week 13?</p><div class="clue">${p.product}: ${p.clue}</div>`;
-    if (!done) return `<main>${h}<div id="chart">${chart(p, g)}</div><p class="small" style="margin:0">The dashed line is the Bot’s forecast.</p><div class="yours"><span class="big num" id="g">${fmt(g)}</span><b id="gv">${vsBot(g, p.bot)}</b></div>
+    const h = barTop('Forecast') + C1 + `<p style="margin-top:0">How many <b>${p.product.toLowerCase()}</b> (${p.unit}) will sell in week 13?</p><div class="clue">${p.product}: ${p.clue}</div>`;
+    if (!done) return `<main>${h}<div id="chart">${chart(p, g)}</div><p class="small" style="margin:0">The dashed line is the Bot’s forecast.</p>${C2}<div class="yours"><span class="big num" id="g">${fmt(g)}</span><b id="gv">${vsBot(g, p.bot)}</b></div>
       <input type="range" id="slide" min="${p.min}" max="${p.max}" value="${g}" aria-label="Your forecast"><div class="step">${[-10, -1, 1, 10].map(x => `<button data-a="nudge" data-n="${x}">${signed(x).replace('-', '−')}</button>`).join('')}</div>
       <div class="say">${bot()}<p>I say <b>${fmt(p.bot)}</b>. I use: ${m.rule[0].toLowerCase() + m.rule.slice(1)}. I can’t see the clue.</p></div>
-      <button class="btn" data-a="lockF" id="lockF">${g === p.bot ? 'Trust the Bot' : 'Lock in ' + fmt(g)}</button></main>${FOOT}`;
+      <button class="btn" data-a="lockF" id="lockF">${g === p.bot ? 'Trust the Bot' : 'Lock in ' + fmt(g)}</button>${C3}</main>${FOOT}`;
     const r = E.scoreForecast(p, st.g), t = { win: 'You beat the Bot', tie: st.g === p.bot ? 'You tied by trusting the Bot' : 'You tied the Bot', loss: 'The Bot wins this one' }[r.vs];
     const real = p.kind !== 'noise', lesson = real ? `The clue was real. It pushed demand ${p.kind} about ${Math.round(Math.abs(p.effect) * 100)}%, and the Bot couldn’t know. A strong reason deserves a big move.` : 'The clue was noise. It gave no reason to buy more or less, so the best move was to leave the forecast alone.';
-    return `<main>${h}${chart(p, st.g, p.actual)}${verdict(r.vs === 'loss' ? false : r.vs === 'win' ? true : null, t, st.pts, `<p>Real sales were <b>${fmt(p.actual)}</b>. You missed by ${fmt(r.err)} (${fmt(Math.round(r.pct * 10) / 10)}%). The Bot missed by ${fmt(r.botErr)}.</p>`)}
-      <div class="say">${bot(r.vs === 'loss' ? 'win' : r.vs === 'win' ? 'sad' : 'ok')}<p>${lesson}</p></div><p class="small"><b>How the Bot got ${fmt(p.bot)}:</b> ${m.name.toLowerCase()}. ${botWhy(p)}</p>${nextBtn()}</main>${FOOT}`;
+    return `<main>${h}${chart(p, st.g, p.actual)}${C2}${verdict(r.vs === 'loss' ? false : r.vs === 'win' ? true : null, t, st.pts, `<p>Real sales were <b>${fmt(p.actual)}</b>. You missed by ${fmt(r.err)} (${fmt(Math.round(r.pct * 10) / 10)}%). The Bot missed by ${fmt(r.botErr)}.</p>`)}
+      <div class="say">${bot(r.vs === 'loss' ? 'win' : r.vs === 'win' ? 'sad' : 'ok')}<p>${lesson}</p></div><p class="small"><b>How the Bot got ${fmt(p.bot)}:</b> ${m.name.toLowerCase()}. ${botWhy(p)}</p>${nextBtn()}${C3}</main>${FOOT}`;
   }
   function setG(v) { const p = cur.p; cur.g = Math.max(p.min, Math.min(p.max, Math.round(v))); $('#chart').innerHTML = chart(p, cur.g); $('#g').textContent = fmt(cur.g); $('#gv').textContent = vsBot(cur.g, p.bot); $('#slide').value = cur.g; $('#lockF').textContent = cur.g === p.bot ? 'Trust the Bot' : 'Lock in ' + fmt(cur.g); }
 
@@ -989,17 +1017,17 @@ const Shop = (() => {
   }
   function vCount() {
     const { p, st } = cur, h = barTop('Count'), stage = st.done ? 4 : st.dec !== undefined ? 3 : st.count !== undefined ? 2 : 1;
-    if (stage === 1) return `<main>${h}<p style="margin:0">Bin ${p.bin}, <b>${p.item.toLowerCase()}</b>. Each full case holds <b>${p.size}</b>. How many units in total?</p>${rack(p, 1)}<p class="small" style="margin:0">Tap a case to mark it as counted.<span class="d3"> Drag to look around.</span></p>${disp('Your count')}${pad('.').replace(/<button data-a="pad" data-k="\."[^>]*>\.<\/button>/, '<span></span>')}<button class="btn" data-a="lockC">Lock in my count</button></main>${FOOT}`;
+    if (stage === 1) return `<main>${h}${C1}<p style="margin:0">Bin ${p.bin}, <b>${p.item.toLowerCase()}</b>. Each full case holds <b>${p.size}</b>. How many units in total?</p>${rack(p, 1)}<p class="small" style="margin:0">Tap a case to mark it as counted.<span class="d3"> Drag to look around.</span></p>${C2}${disp('Your count')}${pad('.').replace(/<button data-a="pad" data-k="\."[^>]*>\.<\/button>/, '<span></span>')}<button class="btn" data-a="lockC">Lock in my count</button>${C3}</main>${FOOT}`;
     const right = st.count === p.count, sums = `<table><tbody><tr><td>${right ? 'Your count' : 'Correct count'}</td><td><b>${fmt(p.count)}</b></td></tr><tr><td>System record</td><td><b>${fmt(p.record)}</b></td></tr><tr><td>Allowed difference (${p.tolPct}% of the record)</td><td><b>± ${fmt(p.allowed)}</b></td></tr></tbody></table>`;
     const cRes = verdict(right, right ? 'Right count' : `You counted ${fmt(st.count)}`, null, `<p>${p.full} cases × ${p.size} + ${p.loose} loose = <b>${fmt(p.count)}</b></p>`);
-    if (stage === 2) return `<main>${h}${cRes}<p>The system’s number was hidden so it couldn’t sway you. Here it is.</p>${sums}<p class="ask">What is the gap? Count − record</p>${disp('Gap')}${pad('±')}<p class="ask">What do you do?</p><div class="two"><button class="opt" data-a="dec" data-d="accept" aria-pressed="${cur.d === 'accept'}"><span>Accept it</span></button><button class="opt" data-a="dec" data-d="look" aria-pressed="${cur.d === 'look'}"><span>Investigate</span></button></div><button class="btn" data-a="lockG">Lock in</button></main>${FOOT}`;
+    if (stage === 2) return `<main>${h}${C1}${cRes}<p>The system’s number was hidden so it couldn’t sway you. Here it is.</p>${sums}${C2}<p class="ask">What is the gap? Count − record</p>${disp('Gap')}${pad('±')}<p class="ask">What do you do?</p><div class="two"><button class="opt" data-a="dec" data-d="accept" aria-pressed="${cur.d === 'accept'}"><span>Accept it</span></button><button class="opt" data-a="dec" data-d="look" aria-pressed="${cur.d === 'look'}"><span>Investigate</span></button></div><button class="btn" data-a="lockG">Lock in</button>${C3}</main>${FOOT}`;
     const gOK = st.gap === p.gap, dOK = (st.dec === 'accept') === p.accept;
     const gRes = verdict(gOK && dOK, gOK && dOK ? 'Right gap, right call' : gOK ? 'Right gap, wrong call' : dOK ? 'Right call, wrong gap' : 'Not quite', null, `<p>${fmt(p.count)} − ${fmt(p.record)} = <b>${signed(p.gap)}</b>. ${p.accept ? `That’s within ± ${fmt(p.allowed)}, so accept it.` : `That’s outside ± ${fmt(p.allowed)}, so investigate.`}</p>`);
-    if (stage === 3) return `<main>${h}${gRes}<p class="ask">The gap is ${signed(p.gap)}. What went wrong?</p>${logTable(p)}${Object.keys(E.CAUSES).filter(k => k !== 'none').map(k => `<button class="opt" data-a="cause" data-c="${k}"><span>${E.CAUSES[k].name}</span></button>`).join('')}</main>${FOOT}`;
+    if (stage === 3) return `<main>${h}${C1}${gRes}${logTable(p)}${C2}<p class="ask">The gap is ${signed(p.gap)}. What went wrong?</p>${Object.keys(E.CAUSES).filter(k => k !== 'none').map(k => `<button class="opt" data-a="cause" data-c="${k}"><span>${E.CAUSES[k].name}</span></button>`).join('')}${C3}</main>${FOOT}`;
     const cOK = p.accept || st.cause === p.cause;
-    return `<main>${h}${verdict(st.pts === 100 ? true : null, p.accept ? 'Nothing to fix' : cOK ? 'You found the cause' : 'The cause: ' + E.CAUSES[p.cause].name.toLowerCase(), st.pts, `<p>${causeWhy(p)}</p>`)}
-      ${p.accept ? sums : logTable(p)}<table><tbody><tr><td>Count: ${right ? 'right' : `you said ${fmt(st.count)}, it was ${fmt(p.count)}`}</td><td>${right ? 40 : 0} of 40</td></tr><tr><td>Gap and decision: ${gOK && dOK ? 'right' : `gap ${signed(p.gap)}, ${p.accept ? 'accept' : 'investigate'}`}</td><td>${gOK && dOK ? 30 : 0} of 30</td></tr><tr><td>Cause: ${p.accept ? 'given, nothing to find' : cOK ? 'right' : 'missed'}</td><td>${cOK ? 30 : 0} of 30</td></tr></tbody></table>
-      ${p.accept ? '' : `<p class="words">Pattern to remember: ${E.CAUSES[p.cause].look.replace(/^./, c => c.toLowerCase())}.</p>`}${nextBtn()}</main>${FOOT}`;
+    return `<main>${h}${C1}${verdict(st.pts === 100 ? true : null, p.accept ? 'Nothing to fix' : cOK ? 'You found the cause' : 'The cause: ' + E.CAUSES[p.cause].name.toLowerCase(), st.pts, `<p>${causeWhy(p)}</p>`)}
+      ${p.accept ? sums : logTable(p)}${C2}<table><tbody><tr><td>Count: ${right ? 'right' : `you said ${fmt(st.count)}, it was ${fmt(p.count)}`}</td><td>${right ? 40 : 0} of 40</td></tr><tr><td>Gap and decision: ${gOK && dOK ? 'right' : `gap ${signed(p.gap)}, ${p.accept ? 'accept' : 'investigate'}`}</td><td>${gOK && dOK ? 30 : 0} of 30</td></tr><tr><td>Cause: ${p.accept ? 'given, nothing to find' : cOK ? 'right' : 'missed'}</td><td>${cOK ? 30 : 0} of 30</td></tr></tbody></table>
+      ${p.accept ? '' : `<p class="words">Pattern to remember: ${E.CAUSES[p.cause].look.replace(/^./, c => c.toLowerCase())}.</p>`}${nextBtn()}${C3}</main>${FOOT}`;
   }
   function finishCount() { const { p, st } = cur, a = st.count === p.count, b = st.gap === p.gap && (st.dec === 'accept') === p.accept, c = p.accept || st.cause === p.cause; st.pts = (a ? 40 : 0) + (b ? 30 : 0) + (c ? 30 : 0); st.done = true; st.ok = a; skill('c:' + p.cause, p.accept ? b : c); cur.save(); beep(st.pts === 100); draw(); }
 
@@ -1008,17 +1036,17 @@ const Shop = (() => {
   function vSolve() {
     const { p, st } = cur, t = E.topic(p.topic), done = st.done, tries = st.tries || (st.tries = []), build = p.style === 'build' && !done, L = 'ABCDEF'[p.cells.length];
     const nc = p.cells.length + 1, sheet = `<div class="sheet s${nc}" style="--n:${nc === 4 ? 4 : 3}">${p.cells.map(c => build ? `<button class="cell" data-a="tok" data-t="${c.k}"><u>${c.k}</u><small>${c.label}</small><b class="num">${E.show(c.v, c.f)}</b></button>` : `<div class="cell"><u>${c.k}</u><small>${c.label}</small><b class="num">${E.show(c.v, c.f)}</b></div>`).join('')}<div class="cell q"><u>${L}</u><small>${t.name}</small><b class="num">${done ? E.answerText(p).replace(/ .*/, '') : '?'}</b></div></div>`;
-    let h = `<main>${barTop('Solve')}<h2 style="margin-top:0">${t.name}</h2><p class="ask" style="margin-top:4px">${p.ask}</p>${sheet}<p class="words">${t.words}</p>`;
+    let h = `<main>${barTop('Solve')}${C1}<h2 style="margin-top:0">${t.name}</h2><p class="ask" style="margin-top:4px">${p.ask}</p>${sheet}<p class="words">${t.words}</p>${C2}`;
     if (!done) {
       if (tries.length) h += verdict(false, p.style === 'build' ? 'Not the right formula yet' : 'Not quite. One more try', null, `<p>${t.hint}</p>`);
       if (p.style === 'number') h += disp(p.unit === '$' ? 'Answer, in $' : p.unit === '%' ? 'Answer, in %' : 'Answer') + pad(p.topic === 11 ? '±' : '.') + '<button class="btn" data-a="lockS">Lock in</button>';
       if (p.style === 'build') h += `<div class="disp"><span>${L} =</span><b id="fx" aria-live="polite"${fx() ? '' : ' class="hint"'}>${fx() || 'Tap boxes and signs'}</b></div><div class="ops">${['+', '-', '*', '/', ...p.keys].map(k => `<button data-a="tok" data-t="${k}">${TK[k] || k}</button>`).join('')}</div><div class="two"><button class="btn alt" data-a="undo">Undo</button><button class="btn" data-a="lockB">Check</button></div>`;
       if (p.style === 'decide') h += p.options.map((o, i) => tries.includes(i) ? `<button class="opt no" disabled><span>${o}</span><em>✗ No</em></button>` : `<button class="opt" data-a="pick" data-i="${i}"><span>${o}</span></button>`).join('');
-      return h + '</main>' + FOOT;
+      return h + C3 + '</main>' + FOOT;
     }
     if (p.style === 'decide') h += p.options.map((o, i) => `<button class="opt ${i === p.right ? 'ok' : tries.includes(i) ? 'no' : ''}" disabled><span>${o}</span>${i === p.right ? '<em>✓ Right</em>' : tries.includes(i) ? '<em>✗ Your pick</em>' : ''}</button>`).join('');
     const line = p.cells.length > 0 ? E.withNumbers(p.f, p.cells) : '';
-    return h + verdict(st.pts === 100 ? true : st.pts ? null : false, st.pts === 100 ? 'Right on the first try' : st.pts ? 'Right on the second try' : 'Here’s how it works', st.pts, `<p class="num">${line} = <b>${E.answerText(p)}</b></p><p>In Excel, with the numbers in row 2: <code>${E.excel(p.f)}</code>${p.unit === '%' ? ', shown as a percent' : ''}</p>${p.topic === 14 ? '<p class="small">This rule is for weeks after the schedule is frozen. Inside the frozen period, only customer orders count.</p>' : ''}`) + `<p class="small">Read more: Chapman et al. (2023), ${pg(t)}.</p>${nextBtn()}</main>${FOOT}`;
+    return h + verdict(st.pts === 100 ? true : st.pts ? null : false, st.pts === 100 ? 'Right on the first try' : st.pts ? 'Right on the second try' : 'Here’s how it works', st.pts, `<p class="num">${line} = <b>${E.answerText(p)}</b></p><p>In Excel, with the numbers in row 2: <code>${E.excel(p.f)}</code>${p.unit === '%' ? ', shown as a percent' : ''}</p>${p.topic === 14 ? '<p class="small">This rule is for weeks after the schedule is frozen. Inside the frozen period, only customer orders count.</p>' : ''}`) + `<p class="small">Read more: Chapman et al. (2023), ${pg(t)}.</p>${nextBtn()}${C3}</main>${FOOT}`;
   }
   const fx = () => (cur.b || []).map(k => TK[k] || k).join(' ');
   function answerSolve(ok, mark) { const { st, p } = cur; st.tries.push(mark); if (ok || st.tries.length >= 2) { st.done = true; st.pts = ok ? (st.tries.length === 1 ? 100 : 60) : 0; skill('s:' + p.topic, st.pts === 100); } inp = ''; cur.b = []; cur.save(); beep(ok); draw(); }
@@ -1029,25 +1057,25 @@ const Shop = (() => {
     const d = S.days[today]; if (!dayDone(d)) return vToday();
     const p = puzzleDay(today), pts = dayPoints(d), t = E.topic(p.solve.topic), low = [[d.c.pts, 'c'], [d.s.pts, 's'], [d.f.pts, 'f']].sort((a, b) => a[0] - b[0])[0][1];
     const learn = low === 'f' ? (p.forecast.kind === 'noise' ? 'A clue that gives no reason to buy more or less isn’t worth reacting to.' : 'When a clue gives a strong reason, small nudges aren’t enough. Move the forecast by 15% or more.') : low === 'c' ? (p.count.accept ? 'A tiny gap inside the allowed difference is normal. Accept it and move on.' : `${E.CAUSES[p.count.cause].name}: ${E.CAUSES[p.count.cause].look.replace(/^./, c => c.toLowerCase())}.`) : `${t.name} = ${t.words.replace(/^./, c => c.toLowerCase())}.`;
-    return `<main>${head('Day ' + p.number + ' is done', 'today')}<div class="resultcard"><div><span class="big">${pts}</span><br><b>out of 300 points</b><br>${E.streak(playedSet(), today)}-day streak</div>${bot(pts >= 200 ? 'win' : 'ok')}</div>
+    return `<main>${head('Day ' + p.number + ' is done', 'today')}${C1}<div class="resultcard"><div><span class="big">${pts}</span><br><b>out of 300 points</b><br>${E.streak(playedSet(), today)}-day streak</div>${bot(pts >= 200 ? 'win' : 'ok')}</div>
       <table><tbody>${[['Forecast', d.f.pts, 'forecast'], ['Count', d.c.pts, 'count'], ['Solve: ' + t.name.toLowerCase(), d.s.pts, 'solve']].map(r => `<tr><td>${r[0]}</td><td style="width:34%"><div class="bar"><i style="width:${r[1]}%"></i></div></td><td style="width:44px"><b>${r[1]}</b></td></tr>`).join('')}</tbody></table>
-      <h2>One thing to keep</h2><p>${learn}</p><button class="btn" data-a="share">Share my score</button><button class="btn alt" data-a="go" data-v="practice">Keep practising</button><p class="small">New puzzles arrive at midnight.</p></main>${FOOT}`;
+      ${C2}<h2>One thing to keep</h2><p>${learn}</p><button class="btn" data-a="share">Share my score</button><button class="btn alt" data-a="go" data-v="practice">Keep practising</button><p class="small">New puzzles arrive at midnight.</p>${C3}</main>${FOOT}`;
   }
 
   /* ---- PRACTICE ---- */
   const skillName = k => k[0] === 's' ? E.topic(+k.slice(2)).name : 'Count: ' + E.CAUSES[k.slice(2)].name.replace(/^./, c => c.toLowerCase());
   function vPractice() {
     const weak = Object.keys(S.skill).filter(k => S.skill[k].weak);
-    return `<main>${head('Practice')}<p>Play as many rounds as you like. They don’t change your daily score.</p><div class="rackbay">${['forecast', 'count', 'solve'].map((n, i) => `<button class="bay" data-a="prac" data-w="${n}">${BAYS[i]}<b>${n[0].toUpperCase() + n.slice(1)}</b></button>`).join('')}</div>
-      <h2>My weak spots</h2>${weak.length ? `<p>Get one right on the first try twice in a row and it leaves this list.</p><ul class="list">${weak.map(k => `<li><button data-a="prac" data-w="${k}"><span>${skillName(k)}</span><span class="tag" style="flex:none">Practise</span></button></li>`).join('')}</ul>` : '<p>None right now. Topics you miss will show up here.</p>'}
+    return `<main>${head('Practice')}<p>Play as many rounds as you like. They don’t change your daily score.</p>${C1}<div class="rackbay">${['forecast', 'count', 'solve'].map((n, i) => `<button class="bay" data-a="prac" data-w="${n}">${BAYS[i]}<b>${n[0].toUpperCase() + n.slice(1)}</b></button>`).join('')}</div>
+      ${C2}<h2>My weak spots</h2>${weak.length ? `<p>Get one right on the first try twice in a row and it leaves this list.</p><ul class="list">${weak.map(k => `<li><button data-a="prac" data-w="${k}"><span>${skillName(k)}</span><span class="tag" style="flex:none">Practise</span></button></li>`).join('')}</ul>` : '<p>None right now. Topics you miss will show up here.</p>'}${C3}
       <h2>Pick a topic</h2><ul class="list">${E.ORDER.map(id => { const t = E.topic(id), o = S.skill['s:' + id]; return `<li><button data-a="prac" data-w="s:${id}">${pic(t.icon)}<span>${t.name}</span><small class="small">${o ? (o.clean ? '✓ ' : '') + o.ok + ' of ' + o.n : 'New'}</small></button></li>`; }).join('')}</ul>
       <h2>Pick a counting problem</h2><ul class="list">${Object.keys(E.CAUSES).map(k => `<li><button data-a="prac" data-w="c:${k}"><span>${E.CAUSES[k].name}</span></button></li>`).join('')}</ul></main>${FOOT}`;
   }
 
   /* ---- FORMULA SHEET ---- */
   function vFormulas() {
-    return `<main>${head('Formula sheet')}<p>All 20 topics, easiest inventory ones first. Tap one for a worked example.</p>${E.ORDER.map(id => { const t = E.topic(id), p = E.solveFrom(t, t.ex, 'number'); return `<details><summary>${pic(t.icon)}<span>${t.name}</span></summary><p class="words" style="margin-top:0">${t.words}</p><table><tbody>${p.cells.map(c => `<tr><td><b>${c.k}</b>&ensp;${c.label}</td><td>${E.show(c.v, c.f)}</td></tr>`).join('')}<tr class="tot"><td>${E.withNumbers(p.f, p.cells)}</td><td>${E.answerText(p)}</td></tr></tbody></table><p>Excel: <code>${E.excel(p.f)}</code></p><p class="small">Chapman et al. (2023), ${pg(t)}. The example numbers are new.</p><button class="btn alt" data-a="prac" data-w="s:${id}" style="margin-bottom:14px">Practise this</button></details>`; }).join('')}
-      <h2>Count: what the gap is telling you</h2><table><tbody>${Object.values(E.CAUSES).map(c => `<tr><td style="width:46%"><b>${c.name}</b></td><td style="text-align:left">${c.look}</td></tr>`).join('')}</tbody></table>
+    return `<main>${head('Formula sheet')}<p>All 20 topics, easiest inventory ones first. Tap one for a worked example.</p><div class="sheets">${E.ORDER.map(id => { const t = E.topic(id), p = E.solveFrom(t, t.ex, 'number'); return `<details><summary>${pic(t.icon)}<span>${t.name}</span></summary><p class="words" style="margin-top:0">${t.words}</p><table><tbody>${p.cells.map(c => `<tr><td><b>${c.k}</b>&ensp;${c.label}</td><td>${E.show(c.v, c.f)}</td></tr>`).join('')}<tr class="tot"><td>${E.withNumbers(p.f, p.cells)}</td><td>${E.answerText(p)}</td></tr></tbody></table><p>Excel: <code>${E.excel(p.f)}</code></p><p class="small">Chapman et al. (2023), ${pg(t)}. The example numbers are new.</p><button class="btn alt" data-a="prac" data-w="s:${id}" style="margin-bottom:14px">Practise this</button></details>`; }).join('')}
+      </div><h2>Count: what the gap is telling you</h2><table><tbody>${Object.values(E.CAUSES).map(c => `<tr><td style="width:46%"><b>${c.name}</b></td><td style="text-align:left">${c.look}</td></tr>`).join('')}</tbody></table>
       <p class="small">Chapman, S. N., Gatewood, A. K., Arnold, J. R. T., &amp; Clive, L. M. (2023). <i>Introduction to materials management</i> (9th ed.). Pearson. No textbook content is copied here. The swapped-digits and cases-as-units patterns are extra practice, not from the book.</p></main>${FOOT}`;
   }
 
@@ -1058,19 +1086,19 @@ const Shop = (() => {
     const hi = D.filter(d => d.f.bias > 0).length, lo = D.filter(d => d.f.bias < 0).length, lean = D.length < 5 ? 'Shows after 5 days' : hi > lo * 1.5 ? `High (${hi} of ${D.length} days)` : lo > hi * 1.5 ? `Low (${lo} of ${D.length} days)` : 'Neither. Nicely balanced';
     const row = (n, v) => `<tr><td>${n}</td><td style="width:32%"><div class="bar"><i style="width:${v || 0}%"></i></div></td><td style="width:44px"><b>${v === null ? '–' : v}</b></td></tr>`;
     return `<main>${head('My stats', '', `<button class="icon" data-a="go" data-v="options" aria-label="Settings">${I.gear}</button>`)}<div class="facts" style="margin-top:0"><div><span class="big">${done.length}</span><span>days played</span></div><div><span class="big">${E.streak(playedSet(), today)}</span><span>day streak</span></div><div><span class="big">${done.length ? Math.round(avg(done, dayPoints)) : '–'}</span><span>average day</span></div></div>
-      ${D.length ? '' : '<p>Play your first day and your numbers will show up here.</p>'}<h2>Average points per puzzle</h2><table><tbody>${row('Forecast', avg(D, d => d.f.pts))}${row('Count', avg(c, d => d.c.pts))}${row('Solve', avg(s, d => d.s.pts))}</tbody></table>
+      ${C1}${D.length ? '' : '<p>Play your first day and your numbers will show up here.</p>'}<h2>Average points per puzzle</h2><table><tbody>${row('Forecast', avg(D, d => d.f.pts))}${row('Count', avg(c, d => d.c.pts))}${row('Solve', avg(s, d => d.s.pts))}</tbody></table>
       <h2>Habits</h2><table><tbody><tr><td>Average forecast error</td><td><b>${D.length ? avg(D, d => d.f.pct) + '%' : '–'}</b></td></tr><tr><td>Do you guess high or low?</td><td><b style="white-space:normal">${lean}</b></td></tr><tr><td>Against the Bot</td><td><b style="white-space:normal">${D.filter(d => d.f.vs === 'win').length} won, ${D.filter(d => d.f.vs === 'tie').length} tied, ${D.filter(d => d.f.vs === 'loss').length} lost</b></td></tr><tr><td>Exact counts</td><td><b>${c.length ? c.filter(d => d.c.ok).length + ' of ' + c.length : '–'}</b></td></tr></tbody></table>
-      <h2>${clean.length} of 20 topics solved without a hint</h2><div class="dots" role="img" aria-label="${clean.length} of 20 topics solved without a hint">${E.ORDER.map(id => `<i class="${clean.some(t => t.id === id) ? 'on' : ''}">${clean.some(t => t.id === id) ? '✓' : id}</i>`).join('')}</div>${cpimStats()}</main>${FOOT}`;
+      ${C2}<h2>${clean.length} of 20 topics solved without a hint</h2><div class="dots" role="img" aria-label="${clean.length} of 20 topics solved without a hint">${E.ORDER.map(id => `<i class="${clean.some(t => t.id === id) ? 'on' : ''}">${clean.some(t => t.id === id) ? '✓' : id}</i>`).join('')}</div>${cpimStats()}${C3}</main>${FOOT}`;
   }
 
   /* ---- SETTINGS ---- */
   let taps = 0, armed = false;
   function vOptions() {
     const seg = (k, o) => `<div class="seg" role="group">${o.map(([v, n]) => `<button data-a="set" data-k="${k}" data-v="${v}" aria-pressed="${String(S.set[k]) === v}">${n}</button>`).join('')}</div>`, oo = [['false', 'Off'], ['true', 'On']];
-    return `<main>${head('Settings', 'today')}<div class="set"><span>Colours</span>${seg('theme', [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']])}</div><div class="set"><span>Sound</span>${seg('sound', oo)}</div><div class="set"><span>Less motion</span>${seg('still', oo)}</div>
-      <h2>Your stats</h2><p>They stay on this phone, in this browser. Clearing your browser data erases them.</p><button class="btn alt" data-a="export">Copy my stats</button>${framed ? '' : '<button class="btn alt" data-a="exportFile">Download my stats</button>'}<button class="btn alt" data-a="reset">${armed ? 'Tap again to erase everything' : 'Reset my stats'}</button>
+    return `<main>${head('Settings', 'today')}${C1}<div class="set"><span>Colours</span>${seg('theme', [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']])}</div><div class="set"><span>Sound</span>${seg('sound', oo)}</div><div class="set"><span>Less motion</span>${seg('still', oo)}</div>
+      ${C2}<h2>Your stats</h2><p>They stay on this phone, in this browser. Clearing your browser data erases them.</p><button class="btn alt" data-a="export">Copy my stats</button>${framed ? '' : '<button class="btn alt" data-a="exportFile">Download my stats</button>'}<button class="btn alt" data-a="reset">${armed ? 'Tap again to erase everything' : 'Reset my stats'}</button>
       <h2>More from Mark</h2><ul>${LINKS.map(l => `<li><a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a></li>`).join('')}</ul>
-      <p class="small">No ads, accounts or tracking.</p><button class="small" data-a="ver" style="border:0;background:none;padding:12px 0">Version 2.0, puzzle set ${E.GEN_VERSION}</button></main>${FOOT}`;
+      <p class="small">No ads, accounts or tracking.</p><button class="small" data-a="ver" style="border:0;background:none;padding:12px 0">Version 2.1, puzzle set ${E.GEN_VERSION}</button>${C3}</main>${FOOT}`;
   }
 
   /* ---- CPIM MODE ---- */
@@ -1089,7 +1117,7 @@ const Shop = (() => {
       ${CPIM.AREAS.map(a => { const L = P.filter(c => c.area === a); return L.length ? `<h2>${a}</h2><ul class="list">${L.map(c => `<li><button data-a="go" data-v="case-${c.n}"><span>${c.title}</span><small class="small">Case ${c.n}</small></button></li>`).join('')}</ul>` : ''; }).join('')}${cpimStats()}</main>${NOTE}`;
   }
   function openCase(n, draft) { const c = CPIM.CASES[n - 1]; cp = { kind: 'case', c: c && (draft || CPIM.isPublic(c, okSet())) ? c : { n, missing: true }, draft, i: 0, a: [] }; }
-  const qHTML = (c, x, given, reveal) => `<p class="story">${c.story}</p>${tableHTML(c.table)}<p class="ask">${x.ask}</p>${x.choices.map((o, i) => `<button class="opt ${reveal ? (i === x.right ? 'ok' : i === given ? 'no' : '') : ''}" ${reveal ? 'disabled' : `data-a="cpick" data-i="${i}"`}><b>${LETTER[i]}</b><span>${o.text}</span>${reveal ? (i === x.right ? '<em>✓ Right</em>' : i === given ? '<em>✗ Yours</em>' : '') : ''}</button>`).join('')}`;
+  const qHTML = (c, x, given, reveal, after = '') => `${C1}<p class="story">${c.story}</p>${tableHTML(c.table)}${C2}<p class="ask">${x.ask}</p>${x.choices.map((o, i) => `<button class="opt ${reveal ? (i === x.right ? 'ok' : i === given ? 'no' : '') : ''}" ${reveal ? 'disabled' : `data-a="cpick" data-i="${i}"`}><b>${LETTER[i]}</b><span>${o.text}</span>${reveal ? (i === x.right ? '<em>✓ Right</em>' : i === given ? '<em>✗ Yours</em>' : '') : ''}</button>`).join('')}${after}${C3}`;
   const whyHTML = (x, g) => { const ok = g === x.right, L = x.choices.map((o, i) => [o, i]).filter(([o, i]) => i !== x.right && i !== g); return `${verdict(ok, ok ? 'Right' : g === null ? 'No answer' : 'Not this one', null, `<p><b>Why ${LETTER[x.right]}:</b> ${x.why}</p>${ok || g === null ? '' : `<p><b>Why not ${LETTER[g]}:</b> ${x.choices[g].why}</p>`}`)}<details><summary><span>Why the ${ok || g === null ? 'others are' : 'other two are'} wrong</span></summary>${L.map(([o, i]) => `<p><b>${LETTER[i]}:</b> ${o.why}</p>`).join('')}<p class="small">Source: ${x.src}</p></details>`; };
   function vCase() {
     const { c, i, a, draft } = cp, back = draft ? 'review' : 'cpim';
@@ -1097,7 +1125,7 @@ const Shop = (() => {
     if (i >= 3) { const r = a.filter((g, j) => g === c.qs[j].right).length; return `<main class="cpim">${head('Case ' + c.n + ' is done', back)}<p><span class="big" style="font-size:64px">${r} of 3</span></p><p>${c.title}, ${c.area.toLowerCase()}.</p><table><tbody>${c.qs.map((x, j) => `<tr><td>${x.ask}</td><td style="white-space:nowrap"><b>${a[j] === x.right ? '✓ Right' : '✗ Missed'}</b></td></tr>`).join('')}</tbody></table>
       ${draft ? '' : `<button class="btn" data-a="challenge">Copy a challenge link</button>`}<button class="btn alt" data-a="card" data-q="0">Make a LinkedIn image</button><div id="card"></div><button class="btn alt" data-a="go" data-v="${back}">Back</button></main>${NOTE}`; }
     const x = c.qs[i], g = a[i], rev = g !== undefined;
-    return `<main class="cpim"><div class="top" style="margin-bottom:0"><button class="icon" data-a="go" data-v="${back}" aria-label="Back">${I.back}</button><h1 style="font-size:24px">${c.title}</h1>${draft ? '<span class="tag">Draft</span>' : ''}</div><p class="small" style="margin:2px 0">Case ${c.n} · ${c.area} · Question ${i + 1} of 3</p>${qHTML(c, x, g, rev)}${rev ? whyHTML(x, g) + `<button class="btn" data-a="cnext">${i < 2 ? 'Next question' : 'Finish'}</button>` : ''}</main>${NOTE}`;
+    return `<main class="cpim"><div class="top" style="margin-bottom:0"><button class="icon" data-a="go" data-v="${back}" aria-label="Back">${I.back}</button><h1 style="font-size:24px">${c.title}</h1>${draft ? '<span class="tag">Draft</span>' : ''}</div><p class="small" style="margin:2px 0">Case ${c.n} · ${c.area} · Question ${i + 1} of 3</p>${qHTML(c, x, g, rev, rev ? whyHTML(x, g) + `<button class="btn" data-a="cnext">${i < 2 ? 'Next question' : 'Finish'}</button>` : '')}</main>${NOTE}`;
   }
   function startExam() { const all = publicCases().flatMap(c => c.qs.map(x => ({ c, x }))), r = E.rng('exam' + Date.now()), list = r.shuffle(all).slice(0, 10); cp = { kind: 'exam', list, i: 0, a: [], end: S.set.timer ? Date.now() + list.length * SECS * 1000 : 0 }; go('exam'); }
   const clock = () => { const s = Math.max(0, Math.ceil((cp.end - Date.now()) / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };

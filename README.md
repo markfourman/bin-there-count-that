@@ -1,6 +1,6 @@
 # Bin There, Count That
 
-A free daily warehouse workout for your phone. Three short puzzles a day, no ads, no accounts, no tracking.
+A free daily warehouse workout for your phone. Three short puzzles a day, no ads, no accounts, no tracking. Set in a walnut, brass and leather workshop with a 3D robot and a 3D rack you can turn.
 
 **Play:** https://markfourman.github.io/bin-there-count-that/ (works once the steps under "Publish it" are done)
 
@@ -48,10 +48,29 @@ A link such as `?case=3` opens one approved case, so you can challenge a friend.
 
 ## Good to know
 
+- Everything is in one file, `index.html`. The live 3D uses [three.js](https://threejs.org) 0.160.0 (MIT License), loaded from cdn.jsdelivr.net. If it can't load, for example with no connection, the game shows pictures and a flat rack instead and plays the same.
+- Slow phones get a still front page automatically. **Settings > Less motion** also stops the movement.
 - Stats are saved in your browser only. Clearing browser data erases them.
 - The day changes at midnight on your own phone.
 - The puzzles come from the date and `GEN_VERSION`. Changing how puzzles are made would change past days too, so follow the note at the top of the puzzle engine first.
 - All products and numbers are made up. The clue sizes, tolerances and log entries are game design, not real company figures.
+
+## What changed in version 2.1
+
+- On computers and wide tablets, the menu sits on the left and each screen uses the full width, so there's much less scrolling. The layout adjusts as you resize the window. Phones keep the stacked layout.
+
+## What changed in version 2.0
+
+- New look: wood, metal and leather surfaces, a 3D front page, a 3D counting rack and solid chart blocks, in light and dark.
+- Fixed: the formula builder accepted an answer that left out a box when that box was 0.
+- Fixed: a seasonal forecast question could say 50 spaces aren't enough for a forecast of 50.
+- Fixed: an order-size question could offer half a unit, such as 37.5.
+- Fixed: opening an old puzzle link on a new day could skip the forecast result.
+- Fixed: a page left open past midnight could start yesterday's puzzles.
+- Fixed: damaged saved data was reported as "saving is blocked". The game now starts fresh and keeps a copy of the damaged data.
+- Fixed: some screens could sit under the notch on newer phones.
+
+Saved stats from version 1.0 carry over.
 
 ## Further reading
 
